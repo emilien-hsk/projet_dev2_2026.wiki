@@ -1256,4 +1256,3 @@ La modélisation a fait apparaître les points suivants, à intégrer dans la ve
 - **Nouvelle question ouverte :** quand un poste est fermé pendant un créneau, que deviennent les équipes qui s’y trouvent ? Hypothèse retenue (F-06 Fermer un poste) : leur passage est conservé tel quel.
 - **Nouvelle question ouverte :** si la fermeture d’un poste rend toute rotation impossible, le comportement proposé (refus, poste maintenu ouvert) convient-il à Fennec ?
 - **EF-03.4 et choix de l’interface en terminal :** le rafraîchissement automatique impose une interface capable de se mettre à jour pendant qu’elle attend une saisie (par exemple avec la librairie Textual). Avec une interface à base de `input()` et `print()`, EF-03.4 devra être assouplie pour le MVP. Le choix retenu par l’équipe sera documenté.
- 
