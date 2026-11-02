@@ -9,7 +9,7 @@
  
 | Outil | Usage |
 |---|---|
-| Claude Opus 5.5 (Anthropic), via claude.ai | Proposition d’une première version des diagrammes, des fiches de cas d’utilisation et des textes de justification, à partir du cahier des charges v0.2 et du support de cours « Étape de conception et de modélisation ». |
+| Claude Opus 5.5 (Anthropic), via claude.ai | Aide à la création des diagrammes, des fiches de cas d’utilisation et des textes de justification, à partir du cahier des charges v0.2 et du support de cours « Étape de conception et de modélisation ». |
  
 ---
  
