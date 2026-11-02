@@ -7,9 +7,9 @@
 - **Périmètre :** conformément au cours, cette première itération de conception ne modélise que le domaine. L’interface utilisateur et la persistance seront modélisées lors d’une seconde itération.
 ### Déclaration d’usage de l’IA
  
-| Outil | Usage | Contrôle humain |
+| Outil | Usage |
 |---|---|---|
-| Claude Opus 5.5 (Anthropic), via claude.ai | Proposition d’une première version des diagrammes, des fiches de cas d’utilisation et des textes de justification, à partir du cahier des charges v0.2 et du support de cours « Étape de conception et de modélisation ». | *[à compléter par chaque auteur : relecture, choix de conception remis en question, modifications apportées, éléments rejetés]* |
+| Claude Opus 5.5 (Anthropic), via claude.ai | Proposition d’une première version des diagrammes, des fiches de cas d’utilisation et des textes de justification, à partir du cahier des charges v0.2 et du support de cours « Étape de conception et de modélisation ». |
  
 ---
  
