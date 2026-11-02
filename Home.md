@@ -14,11 +14,19 @@
 
 | Version | Date | Modifications |
 |---|---|---|
-| 0.1 | 18/10/2026 | Première version, rédigée à partir des échanges avec le client (voir [annexe A](#annexe-a)). |
+| 0.1 | 18/10/2026 | Première version, rédigée à partir de la première série d’échanges avec le client (voir [annexe A](#annexe-a)). |
+| 0.2 | 02/11/2026 | Intégration de la deuxième série d’échanges (voir [annexe A.2](#annexe-a-2)) : créneaux de 20 minutes ([RM-06](#rm-06)), heure de fin du jeu ([RM-07](#rm-07)), postes duels ([RM-03](#rm-03) réécrite), poste d’attente ([RM-08](#rm-08)), correction d’un score ([EF-04.5](#ef-04-5)), détection d’un planning impossible ([EF-02.7](#ef-02-7)), fonctionnalité optionnelle [F-07](#f-07). Questions ouvertes mises à jour (QO-01, QO-03 et QO-04 résolues ; QO-06 à QO-14 ajoutées). Critères d’acceptation et maquette recalculés sur des créneaux de 20 minutes. Correction de la section [Périmètre](#perimetre) (exclusion des données des jeunes désormais confirmée) et des échéances (date de « Barbe-Grise »). |
+
+### Déclaration d’usage de l’IA
+
+| Version | Outil | Usage | Contrôle humain |
+|---|---|---|---|
+| 0.1 | *[à compléter par l’équipe]* | *[à compléter]* | *[à compléter]* |
+| 0.2 | Claude Opus 5.5 (Anthropic), via claude.ai | Analyse critique de la v0.1 et des échanges client, rédaction des questions de la deuxième série d’échanges, proposition et rédaction des modifications de cette version. | 
 
 ## Conventions d’identification
 
-Chaque élément du document reçoit un identifiant unique, utilisé partout (exigences, tests, recette, suivi des anomalies). Dans ce document, chaque identifiant cité est un lien vers sa définition.
+Chaque élément du document reçoit un identifiant unique, utilisé partout (exigences, tests, recette, suivi des anomalies). Dans ce document, chaque identifiant cité est un lien vers sa définition. Un identifiant n’est jamais réattribué : une règle ou une exigence modifiée garde son identifiant, et les modifications sont tracées dans l’historique des versions.
 
 | Élément | Format | Exemple |
 |---|---|---|
@@ -40,9 +48,10 @@ Chaque élément du document reçoit un identifiant unique, utilisé partout (ex
     - [F-01 : Préparer un grand jeu](#f-01)
     - [F-02 : Établir la rotation des équipes](#f-02)
     - [F-03 : Suivre le déroulement du jeu en direct](#f-03)
-    - [F-04 : Encoder le score d'une équipe](#f-04)
+    - [F-04 : Encoder et corriger le score d'une équipe](#f-04)
     - [F-05 : Consulter le classement](#f-05)
     - [F-06 : Gérer un imprévu](#f-06)
+    - [F-07 : Masquer le classement en fin de jeu](#f-07)
 4. [Contraintes](#contraintes)
 5. [Budget](#budget)
 6. [Livrables et planning](#livrables-et-planning)
@@ -61,17 +70,18 @@ Chaque élément du document reçoit un identifiant unique, utilisé partout (ex
 
 ### 1.1. Présentation du client
 
-Les Hérons sont une unité d’éclaireurs de Wavre, qui compte une trentaine de jeunes et une dizaine d’animateurs. Antoine Dewez, surnommé « Fennec », en est le chef de troupe. Il organise notamment les grands jeux : des après-midis dans les bois, construits autour d’un scénario, où des équipes de jeunes tournent entre une dizaine de postes. Chaque poste propose une épreuve, sportive ou de réflexion, tenue par un animateur. Fennec conçoit le contenu des épreuves avec son staff.
+Les Hérons sont une unité d’éclaireurs de Wavre, qui compte une trentaine de jeunes et une dizaine d’animateurs. Antoine Dewez, surnommé « Fennec », en est le chef de troupe. Il organise notamment les grands jeux : des après-midis dans les bois (en général de 14h00 à 18h00), construits autour d’un scénario, où des équipes de jeunes tournent entre une dizaine de postes. Chaque poste propose une épreuve, sportive ou de réflexion, tenue par un animateur ; certaines épreuves sont des duels entre deux équipes. À 17h30, toutes les équipes reviennent au QG pour une énigme finale, puis le classement est annoncé au feu de camp. Fennec conçoit le contenu des épreuves avec son staff.
 
 ### 1.2. Présentation du projet
 
-**Situation actuelle.** Fennec prépare la rotation chez lui, sur une feuille quadrillée (postes en colonnes, équipes en lignes, flèches pour les déplacements). Le jour du jeu, les animateurs lui annoncent les scores par talkie-walkie ; depuis le QG, il les note puis les additionne à la main.
+**Situation actuelle.** Fennec prépare la rotation chez lui, sur une feuille quadrillée (postes en colonnes, équipes en lignes, flèches pour les déplacements). Le jour du jeu, chaque animateur note le score de son épreuve sur une feuille et l’annonce à Fennec par talkie-walkie ; depuis le QG, Fennec les note puis les additionne à la main. Les équipes en surnombre par rapport aux postes passent par un poste d’attente au QG.
 
 **Problèmes posés.**
 
 - La rotation papier est fragile : si une équipe est en retard ou si un poste ferme, tout le tableau est à refaire.
-- Au dernier grand jeu, deux équipes se sont retrouvées au même poste en même temps, une autre a attendu vingt minutes, et le classement est sorti avec une heure de retard.
-- Les scores sont additionnés à la main, ce qui retarde le classement final.
+- Lors d’un grand jeu de l’année dernière, deux équipes se sont retrouvées au même poste en même temps, une autre a attendu vingt minutes, et le classement est sorti avec une heure de retard.
+- Lors d’un autre jeu, une équipe a mis quinze minutes à trouver un poste situé à cinq minutes du précédent : le poste a dû être fermé, l’équipe a passé son tour, et tout le planning suivant s’en est trouvé décalé.
+- Les scores sont additionnés à la main, ce qui retarde le classement final ; les erreurs de compréhension par talkie (« le talkie qui grésille ») obligent à corriger les scores sur papier.
 - Fennec souhaite pouvoir suivre le déroulement du jeu en direct depuis le QG, ce qu’il ne peut pas faire aujourd’hui.
 
 **Parties prenantes.**
@@ -80,7 +90,7 @@ Les Hérons sont une unité d’éclaireurs de Wavre, qui compte une trentaine d
 |---|---|
 | Fennec (Antoine Dewez) | Client ; seul utilisateur de l’outil, au QG. |
 | Équipe étudiante (4 auteurs) | Prestataire : analyse, conception et réalisation de l’outil. Liée contractuellement au client par le présent cahier des charges. |
-| Animateurs | Tiennent les postes et annoncent les scores à Fennec par talkie-walkie. N’utilisent pas l’outil. |
+| Animateurs | Tiennent les postes, notent les scores et les annoncent à Fennec par talkie-walkie. N’utilisent pas l’outil. |
 | Jeunes (équipes de 4 à 6) | Participants au jeu. N’utilisent pas l’outil. |
 | Staff de Fennec | Conçoit avec lui le contenu des épreuves (hors projet). |
 
@@ -90,12 +100,12 @@ Les Hérons sont une unité d’éclaireurs de Wavre, qui compte une trentaine d
 
 | ID | Objectif | Mesure de réussite | Plus-value pour le client |
 |---|---|---|---|
-| <a id="o-01"></a>**O-01** | Supprimer les collisions entre équipes | Nombre de cas où deux équipes sont planifiées au même poste au même moment : 0 (au dernier jeu : au moins 1). | Plus de bousculade ni de temps d’attente causés par la rotation. |
-| <a id="o-02"></a>**O-02** | Obtenir le classement sans calcul manuel et sans retard | Aucune addition manuelle ; classement disponible dès le dernier score encodé (délai maximal souhaité : [QO-01](#qo-01) ; au dernier jeu : 1 h de retard). | Classement annoncé à temps ; fin des erreurs de calcul à la main. |
+| <a id="o-01"></a>**O-01** | Supprimer les collisions entre équipes | Nombre de cas où un poste reçoit, sur un même créneau, plus d’équipes que sa capacité ([RM-03](#rm-03)) : 0 (au dernier jeu concerné : au moins 1). | Plus de bousculade ni de temps d’attente causés par la rotation. |
+| <a id="o-02"></a>**O-02** | Obtenir le classement sans calcul manuel et sans retard | Aucune addition manuelle ; classement disponible immédiatement dès le dernier score encodé (au jeu concerné : 1 h de retard). | Classement annoncé à temps ; fin des erreurs de calcul à la main. |
 | <a id="o-03"></a>**O-03** | Réorganiser la suite du jeu après un imprévu sans refaire le tableau à la main | Après la fermeture d’un poste ou le décalage d’une équipe, le planning des épreuves restantes est recalculé à partir de la seule indication de Fennec, épreuves jouées inchangées. | Gain de temps et de sérénité quand un imprévu survient. |
-| <a id="o-04"></a>**O-04** | Suivre le jeu en direct depuis le QG | À tout moment du jeu, le poste actuel et le poste suivant de chaque équipe sont affichés. | Vue d’ensemble permanente, sans quitter le QG. |
+| <a id="o-04"></a>**O-04** | Suivre le jeu en direct depuis le QG | À tout moment du jeu, le poste actuel et le poste suivant de chaque équipe (y compris le poste d’attente) sont affichés. | Vue d’ensemble permanente, sans quitter le QG. |
 
-**Risques en cas de non-réalisation.** Les collisions, les temps d’attente et le retard du classement observés au dernier jeu risquent de se reproduire. **Alternative :** poursuivre avec la feuille quadrillée et le calcul manuel.
+**Risques en cas de non-réalisation.** Les collisions, les temps d’attente et le retard du classement observés lors des jeux précédents risquent de se reproduire. **Alternative :** poursuivre avec la feuille quadrillée et le calcul manuel.
 
 ---
 
@@ -111,20 +121,22 @@ L’outil est utilisé par Fennec seul, au QG, sur un ordinateur portable alimen
 
 | Acteur | Qui, attentes et particularités |
 |---|---|
-| Fennec (utilisateur unique) | Chef de troupe et organisateur des grands jeux. Il attend un tableau qui se met à jour tout seul, une rotation qui se refait quand un imprévu survient, et un classement automatique. Il travaille au QG pendant le jeu, en recevant les scores par talkie-walkie : l’outil doit donc pouvoir être manipulé rapidement. Son niveau de familiarité avec l’informatique n’a pas été précisé. |
+| Fennec (utilisateur unique) | Chef de troupe et organisateur des grands jeux. Il attend un tableau qui se met à jour tout seul, une rotation qui se refait quand un imprévu survient, un classement automatique et la possibilité de corriger un score mal compris. Il travaille au QG pendant le jeu, en recevant les scores par talkie-walkie : l’outil doit donc pouvoir être manipulé rapidement. Il utilise surtout l’ordinateur pour le planning et souhaite l’outil le plus simple et direct possible (« qu’on clique, qu’on encode, et que ça tourne »). |
 | Animateurs (acteurs externes) | Annoncent les scores par talkie-walkie ; n’ont aucun accès à l’outil. |
+
+<a id="perimetre"></a>
 
 ### 2.3. Périmètre
 
-**Inclus :** la préparation d’un grand jeu (équipes, postes, heure de début), l’établissement de la rotation, le suivi en direct, l’encodage des scores, le classement automatique, ainsi que la fermeture d’un poste et le décalage d’une équipe avec recalcul de la suite du planning ([F-01](#f-01) à [F-06](#f-06)).
+**Inclus :** la préparation d’un grand jeu (équipes, postes simples et duels, heures de début et de fin), l’établissement de la rotation (y compris le poste d’attente), le suivi en direct, l’encodage et la correction des scores, le classement automatique, ainsi que la fermeture d’un poste et le décalage d’une équipe avec recalcul de la suite du planning ([F-01](#f-01) à [F-06](#f-06)). La fonctionnalité optionnelle [F-07](#f-07) est incluse sous réserve de [QO-11](#qo-11).
 
 **Explicitement exclu :**
 
 | Exclusion | Précision | Validation par le client |
 |---|---|---|
-| Communication avec les animateurs et les jeunes | Elle reste assurée par talkie-walkie ; aucune application de communication. | Confirmée explicitement par Fennec. |
-| Création du contenu des épreuves et du scénario | Assurée par Fennec et son staff ; l’outil n’a pas à les créer. | Confirmée explicitement par Fennec. |
-| Gestion des inscriptions et des fiches des jeunes | L’outil ne gère aucune donnée personnelle de jeune. | Confirmée de façon générale (« c’est bien ça ») ; à reconfirmer lors de la validation du document. |
+| Communication avec les animateurs et les jeunes | Elle reste assurée par talkie-walkie ; aucune application de communication. | Confirmée explicitement par Fennec (première série d’échanges). |
+| Création du contenu des épreuves et du scénario | Assurée par Fennec et son staff ; l’outil n’a pas à les créer. | Confirmée explicitement par Fennec (première série d’échanges). |
+| Gestion des inscriptions et des fiches des jeunes | L’outil ne gère que les noms ou numéros des équipes, aucune donnée personnelle de jeune (noms, inscriptions, fiches santé). Ces fiches restent gérées sur papier par les animateurs. | Confirmée explicitement par Fennec (deuxième série d’échanges). |
 
 ### 2.4. Règles métier
 
@@ -133,10 +145,15 @@ Les règles ci-dessous concernent plusieurs fonctionnalités ; chacune n’est d
 | ID | Règle | Source |
 |---|---|---|
 | <a id="rm-01"></a>**RM-01** | Une épreuve dure 15 minutes. | Client |
-| <a id="rm-02"></a>**RM-02** | Une épreuve rapporte à l’équipe un score de 0 à 10 points. | Client |
-| <a id="rm-03"></a>**RM-03** | Un poste ne peut accueillir qu’une seule équipe à la fois. | Déduite de l’incident décrit par le client ; à confirmer ([QO-04](#qo-04)) |
-| <a id="rm-04"></a>**RM-04** | Le total d’une équipe est la somme de ses scores ; le classement range les équipes du plus grand au plus petit total. | Client (scores additionnés) ; départage des égalités : [QO-02](#qo-02) |
+| <a id="rm-02"></a>**RM-02** | Une épreuve rapporte à l’équipe un score de 0 à 10 points. | Client ; notation des duels : [QO-09](#qo-09) |
+| <a id="rm-03"></a>**RM-03** | Sur un même créneau, un poste simple accueille au plus une équipe ; un poste duel accueille exactement deux équipes ou aucune. | Client (deuxième série d’échanges) |
+| <a id="rm-04"></a>**RM-04** | Le total d’une équipe est la somme de ses scores ; le classement range les équipes du plus grand au plus petit total. | Client ; départage des égalités : [QO-02](#qo-02) |
 | <a id="rm-05"></a>**RM-05** | Les épreuves déjà jouées ne sont jamais modifiées par une réorganisation du planning. | Client |
+| <a id="rm-06"></a>**RM-06** | Le jeu est découpé en créneaux de 20 minutes, comprenant l’épreuve ([RM-01](#rm-01)) et le déplacement vers le poste suivant. | Client ; à confirmer ([QO-06](#qo-06)) |
+| <a id="rm-07"></a>**RM-07** | Le premier créneau commence à l’heure de début du jeu ; les créneaux se suivent sans interruption ; le dernier créneau se termine au plus tard à l’heure de fin (17h30 habituellement, retour au QG pour l’énigme finale). | Client |
+| <a id="rm-08"></a>**RM-08** | Le poste d’attente, situé au QG, accueille les équipes qui n’ont pas de poste sur un créneau. Il ne rapporte aucun point, et chaque équipe y passe au plus une fois par jeu. | Client ; capacité : [QO-13](#qo-13) |
+| <a id="rm-09"></a>**RM-09** | Une équipe ne passe pas forcément par tous les postes. Elle ne repasse jamais par un poste qu’elle a déjà fait. | Première phrase : client. Seconde phrase : hypothèse de l’équipe, à confirmer ([QO-07](#qo-07)) |
+| <a id="rm-10"></a>**RM-10** | Un score encodé peut être corrigé ; seule la dernière valeur encodée est prise en compte. | Client |
 
 ### 2.5. Données
 
@@ -145,11 +162,11 @@ Les données sont décrites telles que le client les voit. Aucune donnée person
 | Donnée | Contenu | Volume | Origine | Conservation | Opérations (acteur, fonctionnalité) |
 |---|---|---|---|---|---|
 | <a id="d-01"></a>**D-01** Équipe | Nom ou numéro de l’équipe. | 6 à 12 par jeu | Encodée par Fennec avant le jeu. | Non précisée | Créer (Fennec, [F-01](#f-01)) ; consulter (Fennec, [F-02](#f-02), [F-03](#f-03), [F-05](#f-05)). |
-| <a id="d-02"></a>**D-02** Poste | Nom ou numéro du poste ; état ouvert ou fermé. | Environ 10 par jeu | Encodé par Fennec avant le jeu. | Non précisée | Créer (Fennec, [F-01](#f-01)) ; fermer (Fennec, [F-06](#f-06)) ; consulter (Fennec, [F-02](#f-02), [F-03](#f-03)). |
-| <a id="d-03"></a>**D-03** Passage | Épreuve d’une équipe ([D-01](#d-01)) à un poste ([D-02](#d-02)) à un créneau de 15 minutes ([RM-01](#rm-01)) ; état : à venir, en cours ou jouée. | Jusqu’à environ 120 par jeu si chaque équipe passe par tous les postes ([QO-03](#qo-03)) | Établi par le système, puis recalculé en cas d’imprévu. | Non précisée | Établir (système, [F-02](#f-02)) ; consulter (Fennec, [F-03](#f-03)) ; réorganiser (système sur demande de Fennec, [F-06](#f-06)). |
-| <a id="d-04"></a>**D-04** Score | Valeur de 0 à 10 ([RM-02](#rm-02)) liée à un passage ([D-03](#d-03)). | Un par passage joué | Annoncé par l’animateur par talkie-walkie, encodé par Fennec. | Non précisée | Encoder (Fennec, [F-04](#f-04)) ; consulter (Fennec, [F-05](#f-05)). |
-| <a id="d-05"></a>**D-05** Classement | Pour chaque équipe : total des scores ([RM-04](#rm-04)) et rang. | Une ligne par équipe | Calculé par le système. | Non précisée | Consulter (Fennec, [F-05](#f-05)). |
-| <a id="d-06"></a>**D-06** Grand jeu | Nom du jeu ; heure de début. | Un jeu à la fois | Encodé par Fennec avant le jeu. | Non précisée | Créer, consulter (Fennec, [F-01](#f-01)). |
+| <a id="d-02"></a>**D-02** Poste | Nom ou numéro du poste ; type : simple, duel ou attente ([RM-03](#rm-03), [RM-08](#rm-08)) ; état ouvert ou fermé. | Environ 10 par jeu, plus un poste d’attente | Encodé par Fennec avant le jeu ; le poste d’attente est créé par le système. | Non précisée | Créer (Fennec, [F-01](#f-01)) ; fermer (Fennec, [F-06](#f-06)) ; consulter (Fennec, [F-02](#f-02), [F-03](#f-03)). |
+| <a id="d-03"></a>**D-03** Passage | Présence d’une équipe ([D-01](#d-01)) à un poste ([D-02](#d-02)) sur un créneau de 20 minutes ([RM-06](#rm-06)) ; état : à venir, en cours ou jouée ([QO-08](#qo-08)). Un duel correspond à deux passages au même poste sur le même créneau. | Au plus une par équipe et par créneau, soit environ 120 par jeu (12 équipes, 10 créneaux) | Établi par le système, puis recalculé en cas d’imprévu. | Non précisée | Établir (système, [F-02](#f-02)) ; consulter (Fennec, [F-03](#f-03)) ; réorganiser (système sur demande de Fennec, [F-06](#f-06)). |
+| <a id="d-04"></a>**D-04** Score | Valeur de 0 à 10 ([RM-02](#rm-02)) liée à un passage ([D-03](#d-03)) à un poste simple ou duel. | Au plus un par passage joué | Annoncé par l’animateur par talkie-walkie, encodé par Fennec. | Non précisée | Encoder, corriger (Fennec, [F-04](#f-04)) ; consulter (Fennec, [F-05](#f-05)). |
+| <a id="d-05"></a>**D-05** Classement | Pour chaque équipe : total des scores ([RM-04](#rm-04)) et rang. | Une ligne par équipe | Calculé par le système. | Non précisée | Consulter (Fennec, [F-05](#f-05)) ; masquer (Fennec, [F-07](#f-07)). |
+| <a id="d-06"></a>**D-06** Grand jeu | Nom du jeu ; heure de début ; heure de fin ([RM-07](#rm-07)). | Un jeu à la fois | Encodé par Fennec avant le jeu. | Non précisée | Créer, consulter (Fennec, [F-01](#f-01)). |
 
 ---
 
@@ -159,20 +176,23 @@ Les données sont décrites telles que le client les voit. Aucune donnée person
 
 ### 3.1. Exigences fonctionnelles
 
-**Vue d’ensemble.** Priorités : indispensable, souhaitable, optionnelle. Toutes les fonctionnalités ci-dessous découlent de besoins exprimés par le client ; les points restant à clarifier figurent dans les [questions ouvertes](#questions-ouvertes).
+**Vue d’ensemble.** Priorités : indispensable, souhaitable, optionnelle. Les fonctionnalités F-01 à F-06 découlent de besoins exprimés par le client ; F-07 découle d’une proposition de l’équipe accueillie favorablement par le client. Les points restant à clarifier figurent dans les [questions ouvertes](#questions-ouvertes).
 
 | ID | Fonctionnalité | Acteur(s) | Priorité | MVP |
 |---|---|---|---|---|
-| [F-01](#f-01) | Préparer un grand jeu (équipes, postes, heure de début) | Fennec | Indispensable | Oui |
-| [F-02](#f-02) | Établir la rotation des équipes entre les postes | Fennec | Indispensable | Oui |
+| [F-01](#f-01) | Préparer un grand jeu (équipes, postes, heures de début et de fin) | Fennec | Indispensable | Oui |
+| [F-02](#f-02) | Établir la rotation des équipes entre les postes | Fennec | Indispensable | Oui, sans les postes duels |
 | [F-03](#f-03) | Suivre le déroulement du jeu en direct | Fennec | Indispensable | Oui |
-| [F-04](#f-04) | Encoder le score d’une équipe | Fennec | Indispensable | Oui |
+| [F-04](#f-04) | Encoder et corriger le score d’une équipe | Fennec | Indispensable | Oui |
 | [F-05](#f-05) | Consulter le classement | Fennec | Indispensable | Oui |
 | [F-06](#f-06) | Gérer un imprévu : fermer un poste ou décaler une équipe | Fennec | Indispensable | Non (itération suivante) |
+| [F-07](#f-07) | Masquer le classement en fin de jeu | Fennec | Optionnelle | Non |
 
 #### Minimum Viable Product (MVP) : F-01 à F-05
 
-Ce premier produit permet à Fennec de préparer un jeu, d’obtenir une rotation sans collision, de la suivre en direct, d’encoder les scores et de lire un classement calculé automatiquement. Il répond ainsi à trois des quatre objectifs ([O-01](#o-01), [O-02](#o-02), [O-04](#o-04)) et reste cohérent : un jeu complet peut se dérouler avec lui dans des conditions normales. Il est plus rapide à développer que [F-06](#f-06), dont le recalcul du planning est la partie la plus complexe, et il permet une démonstration rapide à Fennec pour vérifier que la solution répond à son besoin. En attendant [F-06](#f-06), Fennec gère manuellement les imprévus.
+Ce premier produit permet à Fennec de préparer un jeu, d’obtenir une rotation sans collision, de la suivre en direct, d’encoder et de corriger les scores et de lire un classement calculé automatiquement. Il répond ainsi à trois des quatre objectifs ([O-01](#o-01), [O-02](#o-02), [O-04](#o-04)) et reste cohérent : un jeu complet peut se dérouler avec lui dans des conditions normales.
+
+Dans le MVP, la rotation ([F-02](#f-02)) gère les postes simples et le poste d’attente ; les postes duels ([EF-02.4](#ef-02-4)) sont ajoutés à l’itération suivante, car ils compliquent sensiblement l’algorithme de rotation et dépendent d’une question encore ouverte ([QO-09](#qo-09)). En attendant, un duel peut être encodé comme poste simple. [F-06](#f-06), dont le recalcul du planning est la partie la plus complexe, vient également à l’itération suivante ; en attendant, Fennec gère manuellement les imprévus. Ce découpage permet une démonstration rapide à Fennec pour vérifier que la solution répond à son besoin.
 
 ---
 
@@ -184,7 +204,7 @@ Ce premier produit permet à Fennec de préparer un jeu, d’obtenir une rotatio
 
 #### Description
 
-Avant le jeu, Fennec encode le nom du jeu, les équipes participantes, les postes et l’heure de début.
+Avant le jeu, Fennec encode le nom du jeu, les équipes participantes, les postes (en précisant pour chacun s’il s’agit d’un poste simple ou d’un duel) et les heures de début et de fin.
 
 #### Exigences
 
@@ -196,6 +216,8 @@ Avant le jeu, Fennec encode le nom du jeu, les équipes participantes, les poste
 | <a id="ef-01-4"></a>**EF-01.4** | Le système permet à Fennec de donner un nom au grand jeu ([D-06](#d-06)). |
 | <a id="ef-01-5"></a>**EF-01.5** | Le système permet de gérer au moins 12 équipes dans un même jeu ([D-01](#d-01)). |
 | <a id="ef-01-6"></a>**EF-01.6** | Le système permet de gérer au moins 12 postes dans un même jeu ([D-02](#d-02)). |
+| <a id="ef-01-7"></a>**EF-01.7** | Le système permet à Fennec d’indiquer, pour chaque poste, s’il s’agit d’un poste simple ou d’un duel ([RM-03](#rm-03), [D-02](#d-02)). |
+| <a id="ef-01-8"></a>**EF-01.8** | Le système permet à Fennec d’indiquer l’heure de fin du jeu, proposée par défaut à 17h30 ([RM-07](#rm-07), [D-06](#d-06)). |
 
 #### Critères d’acceptation
 
@@ -207,6 +229,8 @@ Avant le jeu, Fennec encode le nom du jeu, les équipes participantes, les poste
 | [EF-01.4](#ef-01-4) | Fennec saisit le nom « La malédiction du capitaine Barbe-Grise ». | Ce nom est affiché sur l’écran de planning. |
 | [EF-01.5](#ef-01-5) | Fennec encode 12 équipes. | Les 12 équipes sont acceptées sans erreur. |
 | [EF-01.6](#ef-01-6) | Fennec encode 12 postes. | Les 12 postes sont acceptés sans erreur. |
+| [EF-01.7](#ef-01-7) | Fennec encode le poste 3 comme duel et les autres comme postes simples. | Le poste 3 est affiché comme duel, les autres comme postes simples. |
+| [EF-01.8](#ef-01-8) | Fennec crée un jeu sans modifier l’heure de fin. | L’heure de fin du jeu est 17h30. |
 
 #### Données impliquées
 
@@ -216,27 +240,37 @@ Crée [D-01](#d-01), [D-02](#d-02) et [D-06](#d-06).
 
 ### F-02 : Établir la rotation des équipes
 
-**Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Oui.
+**Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Oui, sans les postes duels ([EF-02.4](#ef-02-4)).
 
 #### Description
 
-À partir des équipes, des postes et de l’heure de début, le système établit le planning des passages : à chaque créneau de 15 minutes ([RM-01](#rm-01)), chaque équipe a un poste, et jamais deux équipes ne sont au même poste en même temps ([RM-03](#rm-03)). Fennec consulte ce planning avant le jeu.
+À partir des équipes, des postes et des heures de début et de fin, le système établit le planning des passages : le jeu est découpé en créneaux de 20 minutes ([RM-06](#rm-06), [RM-07](#rm-07)) ; à chaque créneau, chaque équipe est soit à un poste, soit au poste d’attente ([RM-08](#rm-08)), sans jamais dépasser la capacité d’un poste ([RM-03](#rm-03)). Si les contraintes ne permettent aucun planning (par exemple trop d’équipes pour trop peu de postes), le système en avertit Fennec. Fennec consulte ce planning avant le jeu.
 
 #### Exigences
 
 | ID | Exigence |
 |---|---|
-| <a id="ef-02-1"></a>**EF-02.1** | Le système attribue à chaque équipe un poste pour chaque créneau de 15 minutes du jeu ([RM-01](#rm-01), [D-03](#d-03)). |
-| <a id="ef-02-2"></a>**EF-02.2** | Le système n’attribue jamais le même poste à deux équipes sur un même créneau ([RM-03](#rm-03)). |
+| <a id="ef-02-1"></a>**EF-02.1** | Le système attribue à chaque équipe, pour chaque créneau du jeu, soit un poste ouvert, soit le poste d’attente ([RM-06](#rm-06), [RM-08](#rm-08), [D-03](#d-03)). |
+| <a id="ef-02-2"></a>**EF-02.2** | Le système n’attribue jamais un poste simple à plus d’une équipe sur un même créneau ([RM-03](#rm-03)). |
 | <a id="ef-02-3"></a>**EF-02.3** | Le système permet à Fennec de consulter le planning complet avant le début du jeu ([D-03](#d-03)). |
+| <a id="ef-02-4"></a>**EF-02.4** | Le système attribue à un poste duel exactement deux équipes ou aucune sur chaque créneau ([RM-03](#rm-03)). |
+| <a id="ef-02-5"></a>**EF-02.5** | Le système n’attribue le poste d’attente qu’une seule fois au plus à chaque équipe ([RM-08](#rm-08)). |
+| <a id="ef-02-6"></a>**EF-02.6** | Le système ne planifie aucun créneau se terminant après l’heure de fin du jeu ([RM-07](#rm-07)). |
+| <a id="ef-02-7"></a>**EF-02.7** | Si aucun planning ne respecte les règles, le système en avertit Fennec et lui indique la cause (par exemple : nombre de passages au poste d’attente nécessaires supérieur au nombre d’équipes). |
+| <a id="ef-02-8"></a>**EF-02.8** | Le système n’attribue jamais deux fois le même poste à une même équipe ([RM-09](#rm-09), sous réserve de [QO-07](#qo-07)). |
 
 #### Critères d’acceptation
 
 | Exigence | Situation | Résultat attendu |
 |---|---|---|
-| [EF-02.1](#ef-02-1) | 6 équipes, 6 postes, début à 14h00. | Pour chacun des 6 créneaux de 14h00 à 15h15, chaque équipe a exactement un poste. |
-| [EF-02.2](#ef-02-2) | Même planning que ci-dessus. | Aucun couple (poste, créneau) n’est attribué à deux équipes. |
+| [EF-02.1](#ef-02-1) | 6 équipes, 6 postes simples, début à 14h00, fin à 16h00. | Pour chacun des 6 créneaux (14h00, 14h20, 14h40, 15h00, 15h20, 15h40), chaque équipe a exactement un poste. |
+| [EF-02.2](#ef-02-2) | Même planning que ci-dessus. | Aucun couple (poste simple, créneau) n’est attribué à deux équipes. |
 | [EF-02.3](#ef-02-3) | Le planning est établi et le jeu n’a pas commencé. | Fennec voit, pour chaque équipe, tous ses passages avec le poste et l’heure. |
+| [EF-02.4](#ef-02-4) | 4 équipes, 1 poste duel et 2 postes simples, début à 14h00, fin à 15h00. | Sur chacun des 3 créneaux, le poste duel a exactement deux équipes ou aucune. |
+| [EF-02.5](#ef-02-5) | 7 équipes, 6 postes simples, début à 14h00, fin à 16h20 (7 créneaux). | Sur chaque créneau, une équipe est au poste d’attente ; chaque équipe y passe exactement une fois. |
+| [EF-02.6](#ef-02-6) | 6 équipes, 6 postes simples, début à 14h00, fin à 17h30. | Le planning compte 10 créneaux ; le dernier va de 17h00 à 17h20. |
+| [EF-02.7](#ef-02-7) | 12 équipes, 10 postes simples, début à 14h00, fin à 17h30 (10 créneaux, donc 20 passages au poste d’attente nécessaires pour 12 équipes). | Aucun planning n’est produit ; un message explique que le nombre de postes est insuffisant pour le nombre d’équipes. |
+| [EF-02.8](#ef-02-8) | Même planning que pour [EF-02.1](#ef-02-1). | Aucune équipe n’a deux passages au même poste. |
 
 #### Données impliquées
 
@@ -250,7 +284,7 @@ Lit [D-01](#d-01), [D-02](#d-02) et [D-06](#d-06) ; crée [D-03](#d-03).
 
 #### Description
 
-Pendant le jeu, Fennec voit en permanence où se trouve chaque équipe, où elle ira ensuite, et quelles épreuves sont jouées, en cours ou à venir.
+Pendant le jeu, Fennec voit en permanence où se trouve chaque équipe (poste ou poste d’attente), où elle ira ensuite, et quelles épreuves sont jouées, en cours ou à venir.
 
 #### Exigences
 
@@ -258,17 +292,19 @@ Pendant le jeu, Fennec voit en permanence où se trouve chaque équipe, où elle
 |---|---|
 | <a id="ef-03-1"></a>**EF-03.1** | Le système affiche à Fennec le poste actuel de chaque équipe ([D-03](#d-03)). |
 | <a id="ef-03-2"></a>**EF-03.2** | Le système affiche à Fennec le prochain poste de chaque équipe ([D-03](#d-03)). |
-| <a id="ef-03-3"></a>**EF-03.3** | Le système distingue les épreuves jouées, en cours et à venir ([D-03](#d-03)). |
+| <a id="ef-03-3"></a>**EF-03.3** | Le système distingue les épreuves jouées, en cours et à venir ([D-03](#d-03), [QO-08](#qo-08)). |
 | <a id="ef-03-4"></a>**EF-03.4** | Le système met l’affichage à jour au fil de l’heure, sans action de Fennec. |
+| <a id="ef-03-5"></a>**EF-03.5** | Le système indique clairement quand une équipe est, ou sera, au poste d’attente ([RM-08](#rm-08)). |
 
 #### Critères d’acceptation
 
 | Exigence | Situation | Résultat attendu |
 |---|---|---|
-| [EF-03.1](#ef-03-1) | Il est 14h20 ; l’équipe 1 est prévue au poste 2 de 14h15 à 14h30. | L’écran indique le poste 2 comme poste actuel de l’équipe 1. |
-| [EF-03.2](#ef-03-2) | Même situation ; l’équipe 1 est prévue au poste 3 à 14h30. | L’écran indique le poste 3 comme poste suivant de l’équipe 1. |
-| [EF-03.3](#ef-03-3) | Même situation. | L’épreuve de 14h00 est affichée comme jouée, celle de 14h15 comme en cours, celle de 14h30 comme à venir. |
-| [EF-03.4](#ef-03-4) | Il est 14h29, puis l’horloge passe à 14h30. | L’écran passe au créneau suivant sans aucune action de Fennec. |
+| [EF-03.1](#ef-03-1) | Il est 14h25 ; l’équipe 1 est prévue au poste 2 de 14h20 à 14h40. | L’écran indique le poste 2 comme poste actuel de l’équipe 1. |
+| [EF-03.2](#ef-03-2) | Même situation ; l’équipe 1 est prévue au poste 3 à 14h40. | L’écran indique le poste 3 comme poste suivant de l’équipe 1. |
+| [EF-03.3](#ef-03-3) | Même situation. | L’épreuve de 14h00 est affichée comme jouée, celle de 14h20 comme en cours, celle de 14h40 comme à venir. |
+| [EF-03.4](#ef-03-4) | Il est 14h39, puis l’horloge passe à 14h40. | L’écran passe au créneau suivant sans aucune action de Fennec. |
+| [EF-03.5](#ef-03-5) | L’équipe 7 est prévue au poste d’attente de 14h40 à 15h00 ; il est 14h45. | L’écran indique « poste d’attente (QG) » comme position actuelle de l’équipe 7. |
 
 #### Données impliquées
 
@@ -280,13 +316,13 @@ Voir l'[annexe B](#annexe-b) (écran de suivi).
 
 <a id="f-04"></a>
 
-### F-04 : Encoder le score d’une équipe
+### F-04 : Encoder et corriger le score d’une équipe
 
 **Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Oui.
 
 #### Description
 
-Quand une animatrice ou un animateur annonce un score par talkie-walkie, Fennec l’encode pour l’équipe et l’épreuve concernées. Le score est compris entre 0 et 10 ([RM-02](#rm-02)).
+Quand une animatrice ou un animateur annonce un score par talkie-walkie, Fennec l’encode pour l’équipe et l’épreuve concernées. Le score est compris entre 0 et 10 ([RM-02](#rm-02)). Si Fennec a mal compris un score (« le talkie qui grésille »), il peut le corriger directement dans l’outil ([RM-10](#rm-10)). Le passage au poste d’attente ne donne lieu à aucun score ([RM-08](#rm-08)).
 
 #### Exigences
 
@@ -295,20 +331,24 @@ Quand une animatrice ou un animateur annonce un score par talkie-walkie, Fennec 
 | <a id="ef-04-1"></a>**EF-04.1** | Le système permet à Fennec d’encoder le score d’une équipe pour une épreuve jouée ([D-04](#d-04)). |
 | <a id="ef-04-2"></a>**EF-04.2** | Le système refuse un score inférieur à 0 ([RM-02](#rm-02)). |
 | <a id="ef-04-3"></a>**EF-04.3** | Le système refuse un score supérieur à 10 ([RM-02](#rm-02)). |
-| <a id="ef-04-4"></a>**EF-04.4** | Le système n’accepte qu’un seul score par épreuve d’une équipe ([D-04](#d-04)). |
+| <a id="ef-04-4"></a>**EF-04.4** | Le système n’enregistre qu’un seul score par épreuve d’une équipe : un nouvel encodage pour une épreuve déjà notée ne crée pas de second score ([D-04](#d-04)). |
+| <a id="ef-04-5"></a>**EF-04.5** | Le système permet à Fennec de corriger un score déjà encodé, avec les mêmes contrôles de plage ([RM-10](#rm-10), [EF-04.2](#ef-04-2), [EF-04.3](#ef-04-3)). |
+| <a id="ef-04-6"></a>**EF-04.6** | Le système ne permet pas d’encoder un score pour un passage au poste d’attente ([RM-08](#rm-08)). |
 
 #### Critères d’acceptation
 
 | Exigence | Situation | Résultat attendu |
 |---|---|---|
-| [EF-04.1](#ef-04-1) | L’équipe 3 a joué au poste 2 à 14h15 ; Fennec encode 7. | Le score 7 est enregistré pour cette équipe et cette épreuve. |
+| [EF-04.1](#ef-04-1) | L’équipe 3 a joué au poste 2 à 14h20 ; Fennec encode 7. | Le score 7 est enregistré pour cette équipe et cette épreuve. |
 | [EF-04.2](#ef-04-2) | Fennec encode -1, puis 0. | -1 est refusé avec un message rappelant la plage de 0 à 10 ; 0 est accepté. |
 | [EF-04.3](#ef-04-3) | Fennec encode 11, puis 10. | 11 est refusé avec un message rappelant la plage de 0 à 10 ; 10 est accepté. |
-| [EF-04.4](#ef-04-4) | Un score est déjà encodé pour cette épreuve ; Fennec tente d’en encoder un second. | Le second score est refusé et le message indique le score déjà enregistré. |
+| [EF-04.4](#ef-04-4) | Un score de 7 est déjà encodé pour cette épreuve ; Fennec tente d’en encoder un second. | Aucun second score n’est créé ; le système affiche le score déjà enregistré (7) et propose de le corriger. |
+| [EF-04.5](#ef-04-5) | Fennec a encodé 3 pour l’équipe 3 au poste 2 au lieu de 8 ; il corrige en 8. | Le score de cette épreuve vaut 8 ; le 3 n’apparaît plus nulle part ; le total de l’équipe est recalculé. |
+| [EF-04.6](#ef-04-6) | L’équipe 7 était au poste d’attente de 14h40 à 15h00. | Aucun encodage de score n’est proposé pour ce passage. |
 
 #### Données impliquées
 
-Lit [D-03](#d-03) ; crée [D-04](#d-04).
+Lit [D-03](#d-03) ; crée et modifie [D-04](#d-04).
 
 <a id="f-05"></a>
 
@@ -318,7 +358,7 @@ Lit [D-03](#d-03) ; crée [D-04](#d-04).
 
 #### Description
 
-Le système calcule le total de chaque équipe et affiche le classement, mis à jour à chaque score encodé, sans calcul manuel ([RM-04](#rm-04)).
+Le système calcule le total de chaque équipe et affiche le classement, mis à jour à chaque score encodé ou corrigé, sans calcul manuel ([RM-04](#rm-04)). Le classement final est disponible dès que le dernier score est encodé.
 
 #### Exigences
 
@@ -326,7 +366,7 @@ Le système calcule le total de chaque équipe et affiche le classement, mis à 
 |---|---|
 | <a id="ef-05-1"></a>**EF-05.1** | Le système calcule le total des scores de chaque équipe ([RM-04](#rm-04), [D-05](#d-05)). |
 | <a id="ef-05-2"></a>**EF-05.2** | Le système affiche les équipes classées du plus grand au plus petit total ([RM-04](#rm-04)). |
-| <a id="ef-05-3"></a>**EF-05.3** | Le système met le classement à jour dès qu’un score est encodé ([F-04](#f-04)). |
+| <a id="ef-05-3"></a>**EF-05.3** | Le système met le classement à jour dès qu’un score est encodé ou corrigé ([F-04](#f-04)). |
 
 #### Critères d’acceptation
 
@@ -335,6 +375,7 @@ Le système calcule le total de chaque équipe et affiche le classement, mis à 
 | [EF-05.1](#ef-05-1) | L’équipe A a obtenu 7 et 8 ; l’équipe B a obtenu 9 et 4. | Les totaux affichés sont 15 pour A et 13 pour B. |
 | [EF-05.2](#ef-05-2) | Même situation. | A est affichée en première position et B en deuxième. |
 | [EF-05.3](#ef-05-3) | B obtient 10 à une nouvelle épreuve (total 23) et Fennec l’encode. | B apparaît en première position, sans action supplémentaire de Fennec. |
+| [EF-05.3](#ef-05-3) | Fennec corrige le 4 de l’équipe B en 1 (total 20, A totalisant 15). | Le total de B passe à 20 sans action supplémentaire de Fennec. |
 
 #### Données impliquées
 
@@ -352,49 +393,77 @@ Voir l'[annexe B](#annexe-b) (écran de suivi).
 
 #### Description
 
-Quand un poste doit fermer (par exemple parce qu’un animateur est malade) ou qu’une équipe est en retard, Fennec l’indique au système depuis le QG. Le système recalcule alors le planning des épreuves non encore jouées, sans toucher à ce qui s’est déjà joué ([RM-05](#rm-05)) et toujours sans collision ([RM-03](#rm-03)).
+Quand un poste doit fermer (par exemple parce qu’un animateur est malade) ou qu’une équipe est en retard (par exemple parce qu’elle s’est perdue et arrive avec vingt minutes de retard), Fennec l’indique au système depuis le QG. Le système recalcule alors le planning des épreuves non encore jouées, sans toucher à ce qui s’est déjà joué ([RM-05](#rm-05)) et en respectant les mêmes règles que le planning initial ([RM-03](#rm-03), [RM-06](#rm-06) à [RM-09](#rm-09)).
 
 #### Exigences
 
 | ID | Exigence |
 |---|---|
 | <a id="ef-06-1"></a>**EF-06.1** | Le système permet à Fennec de fermer un poste en cours de jeu ([D-02](#d-02)). |
-| <a id="ef-06-2"></a>**EF-06.2** | Le système permet à Fennec de décaler une équipe en retard ([D-03](#d-03)). |
+| <a id="ef-06-2"></a>**EF-06.2** | Le système permet à Fennec de décaler une équipe en retard ([D-03](#d-03), [QO-05](#qo-05)). |
 | <a id="ef-06-3"></a>**EF-06.3** | Après la fermeture d’un poste, le système recalcule le planning des épreuves non encore jouées ([D-03](#d-03)). |
 | <a id="ef-06-4"></a>**EF-06.4** | Après le décalage d’une équipe, le système recalcule le planning des épreuves non encore jouées ([D-03](#d-03)). |
-| <a id="ef-06-5"></a>**EF-06.5** | Le système ne modifie aucune épreuve déjà jouée lors d’un recalcul ([RM-05](#rm-05)). |
-| <a id="ef-06-6"></a>**EF-06.6** | Le système n’attribue jamais le même poste à deux équipes sur un même créneau dans le planning recalculé ([RM-03](#rm-03)). |
+| <a id="ef-06-5"></a>**EF-06.5** | Le système ne modifie aucune épreuve déjà jouée, ni aucun score, lors d’un recalcul ([RM-05](#rm-05)). |
+| <a id="ef-06-6"></a>**EF-06.6** | Le planning recalculé respecte les mêmes règles que le planning initial ([EF-02.2](#ef-02-2), [EF-02.4](#ef-02-4) à [EF-02.8](#ef-02-8)). |
 | <a id="ef-06-7"></a>**EF-06.7** | Le système n’attribue aucune épreuve à venir à un poste fermé ([D-02](#d-02)). |
 
 #### Critères d’acceptation
 
 | Exigence | Situation | Résultat attendu |
 |---|---|---|
-| [EF-06.1](#ef-06-1) | Il est 14h40 ; Fennec ferme le poste 4. | Le poste 4 est affiché comme fermé. |
+| [EF-06.1](#ef-06-1) | Il est 14h45 ; Fennec ferme le poste 4. | Le poste 4 est affiché comme fermé. |
 | [EF-06.2](#ef-06-2) | Fennec indique que l’équipe 5 est en retard. | L’équipe 5 est affichée comme décalée (modalités précises : [QO-05](#qo-05)). |
 | [EF-06.3](#ef-06-3) | Le poste 4 vient d’être fermé. | Chaque équipe a un nouveau planning pour les créneaux restants, sans le poste 4. |
 | [EF-06.4](#ef-06-4) | L’équipe 5 vient d’être décalée. | Les épreuves à venir sont recalculées en tenant compte du retard de l’équipe 5. |
 | [EF-06.5](#ef-06-5) | Quatre épreuves sont jouées, avec leurs scores, avant l’imprévu. | Après le recalcul, ces épreuves et ces scores sont identiques. |
-| [EF-06.6](#ef-06-6) | Un planning vient d’être recalculé. | Aucun couple (poste, créneau) n’est attribué à deux équipes. |
+| [EF-06.6](#ef-06-6) | Un planning vient d’être recalculé. | Aucun poste ne dépasse sa capacité sur un créneau ; aucune équipe ne passe deux fois au poste d’attente. |
 | [EF-06.7](#ef-06-7) | Le poste 4 est fermé. | Aucune épreuve à venir n’est attribuée au poste 4. |
 
 #### Données impliquées
 
 Consulte [D-01](#d-01) et [D-04](#d-04) (scores conservés) ; met à jour [D-02](#d-02) (fermeture) et [D-03](#d-03) (nouveau planning).
 
+<a id="f-07"></a>
+
+### F-07 : Masquer le classement en fin de jeu
+
+**Acteur(s) :** Fennec. **Priorité :** Optionnelle. **MVP :** Non.
+
+#### Description
+
+Pour préserver le suspense jusqu’à l’annonce au feu de camp, Fennec peut masquer l’affichage du classement à partir d’un moment qu’il choisit (par exemple en fin de jeu). Le classement continue d’être calculé et peut être réaffiché à tout moment. Cette fonctionnalité est une proposition de l’équipe, accueillie favorablement par le client (« ça peut aussi marcher »). Son intérêt dépend de qui peut voir l’écran du QG ([QO-11](#qo-11)) : elle est à confirmer avant d’être développée.
+
+#### Exigences
+
+| ID | Exigence |
+|---|---|
+| <a id="ef-07-1"></a>**EF-07.1** | Le système permet à Fennec de masquer et de réafficher le classement ([D-05](#d-05)). |
+| <a id="ef-07-2"></a>**EF-07.2** | Le système continue de calculer le classement pendant qu’il est masqué ([RM-04](#rm-04)). |
+
+#### Critères d’acceptation
+
+| Exigence | Situation | Résultat attendu |
+|---|---|---|
+| [EF-07.1](#ef-07-1) | Fennec masque le classement à 17h00, puis le réaffiche à 17h30. | Le classement n’est pas visible entre 17h00 et 17h30, puis l’est de nouveau. |
+| [EF-07.2](#ef-07-2) | Fennec encode deux scores pendant que le classement est masqué, puis le réaffiche. | Le classement réaffiché tient compte des deux scores. |
+
+#### Données impliquées
+
+Lit [D-05](#d-05).
+
 ---
 
 ### 3.2. Exigences non fonctionnelles
 
-Les valeurs chiffrées de [ENF-02](#enf-02), [ENF-03](#enf-03) et [ENF-05](#enf-05) sont des propositions de l’équipe, à valider avec le client lors de la validation du document.
+Les valeurs chiffrées de [ENF-02](#enf-02), [ENF-03](#enf-03) et [ENF-05](#enf-05) sont des propositions de l’équipe. Consulté, le client s’en remet à l’équipe pour ces valeurs ; il insiste sur un outil simple et direct. Elles sont donc retenues.
 
 | ID | Exigence | Vérification |
 |---|---|---|
-| <a id="enf-01"></a>**ENF-01** | Le système doit fonctionner sans connexion Internet pour toutes les fonctionnalités ([F-01](#f-01) à [F-06](#f-06)). | Connexion désactivée sur l’ordinateur : exécution d’un jeu de test complet (préparation, rotation, scores, classement, imprévu). |
-| <a id="enf-02"></a>**ENF-02** | Le système doit afficher le classement mis à jour en moins de 2 secondes après l’encodage d’un score (12 équipes). | Mesure du délai sur 20 encodages. |
-| <a id="enf-03"></a>**ENF-03** | Le système doit recalculer le planning en moins de 5 secondes après la fermeture d’un poste ou le décalage d’une équipe (12 équipes, 12 postes). | Mesure du délai sur 10 imprévus simulés. |
+| <a id="enf-01"></a>**ENF-01** | Le système doit fonctionner sans connexion Internet pour toutes les fonctionnalités ([F-01](#f-01) à [F-07](#f-07)). | Connexion désactivée sur l’ordinateur : exécution d’un jeu de test complet (préparation, rotation, scores, classement, imprévu). |
+| <a id="enf-02"></a>**ENF-02** | Le système doit afficher le classement mis à jour en moins de 2 secondes après l’encodage ou la correction d’un score (12 équipes). | Mesure du délai sur 20 encodages. |
+| <a id="enf-03"></a>**ENF-03** | Le système doit établir ou recalculer le planning en moins de 5 secondes (12 équipes, 12 postes, 10 créneaux). | Mesure du délai sur 10 plannings établis et 10 imprévus simulés. |
 | <a id="enf-04"></a>**ENF-04** | Le système ne doit perdre aucune donnée encodée en cas d’arrêt brutal de l’ordinateur (par exemple batterie vide). | Arrêt brutal pendant un jeu de test, puis relance : équipes, postes, planning et scores sont présents. |
-| <a id="enf-05"></a>**ENF-05** | Une personne non informaticienne doit pouvoir encoder un score en moins de 30 secondes, sans aide extérieure. | Test avec 3 personnes extérieures à l’équipe, chronométrées. |
+| <a id="enf-05"></a>**ENF-05** | Une personne non informaticienne doit pouvoir encoder ou corriger un score en moins de 30 secondes, sans aide extérieure. | Test avec 3 personnes extérieures à l’équipe, chronométrées. |
 
 ---
 
@@ -409,7 +478,8 @@ Les valeurs chiffrées de [ENF-02](#enf-02), [ENF-03](#enf-03) et [ENF-05](#enf-
 | <a id="c-03"></a>**C-03** | Fennec est l’unique utilisateur de l’outil. | Client |
 | <a id="c-04"></a>**C-04** | Le projet est réalisé durant le premier quadrimestre (Q1) du cours. | Cadre pédagogique |
 | <a id="c-05"></a>**C-05** | Le système est développé en Python. | Cadre pédagogique du cours |
-| <a id="c-06"></a>**C-06** | Aucune donnée personnelle de jeune n’étant gérée, aucune exigence réglementaire spécifique (RGPD) n’est identifiée à ce stade. À réexaminer si les jeunes devaient être identifiés (voir les exclusions du [périmètre](#description-generale)). | Analyse de l’équipe |
+| <a id="c-06"></a>**C-06** | Aucune donnée personnelle de jeune n’étant gérée, aucune exigence réglementaire spécifique (RGPD) n’est identifiée à ce stade. À réexaminer si les jeunes devaient être identifiés (voir les exclusions du [périmètre](#perimetre)). | Analyse de l’équipe |
+| <a id="c-07"></a>**C-07** | Le MVP dispose uniquement d’une interface textuelle (TUI) ; une interface graphique (GUI) est ajoutée ensuite. Les deux interfaces s’appuient sur la même logique métier. | Cadre pédagogique du cours |
 
 ---
 
@@ -438,14 +508,18 @@ Livrables proposés par l’équipe, à confirmer lors de la validation :
 
 | Date | Échéance | Statut |
 |---|---|---|
-| 18/10/2026 | Remise du cahier des charges (première échéance du projet). | Confirmée |
-| Début novembre 2026 (dans environ 3 semaines) | Prochain grand jeu du client : « La malédiction du capitaine Barbe-Grise ». | Date exacte à confirmer ; utilisation de l’outil à ce jeu non confirmée |
-| À définir | Livraison du MVP ([F-01](#f-01) à [F-05](#f-05)). | Selon le calendrier du cours |
-| À définir | Livraison de la version finale ([F-01](#f-01) à [F-06](#f-06)). | Avant la fin du Q1 |
+| 18/10/2026 | Remise du cahier des charges, version 0.1 (première échéance du projet). | Réalisée |
+| TP de la semaine 7 | Démonstration du MVP en TUI ([F-01](#f-01) à [F-05](#f-05)). | Calendrier du cours |
+| 16/11/2026 | Première démonstration au client (nouvelles fonctionnalités TUI et première ébauche de GUI). | Annoncée au client |
+| Semaine 12 | Deuxième démonstration au client (TUI et GUI fonctionnelles). | Calendrier du cours |
+| Janvier 2027 | Version finale ([F-01](#f-01) à [F-06](#f-06), [F-07](#f-07) si confirmée) et défense. | Calendrier du cours |
+| À déterminer | Prochain grand jeu du client. | Date inconnue ([QO-12](#qo-12)) |
+
+Le grand jeu « La malédiction du capitaine Barbe-Grise » ne figure plus dans les échéances : lors de la deuxième série d’échanges, le client a indiqué qu’il avait eu lieu le 12/10/2026 (voir [annexe A.2](#annexe-a-2)).
 
 ### 6.3. Retours vers le client
 
-Une démonstration du MVP à Fennec dès qu’il est disponible, une relecture et validation du présent cahier des charges, puis une démonstration de la version finale. Les dates seront fixées avec le client.
+Une relecture et validation du présent cahier des charges, une première démonstration le 16/11/2026, une deuxième démonstration en semaine 12, puis une démonstration de la version finale. Chaque démonstration fait l’objet d’un compte-rendu.
 
 ---
 
@@ -454,7 +528,7 @@ Une démonstration du MVP à Fennec dès qu’il est disponible, une relecture e
 ## 7. Validation du projet
 
 - **Qui :** Fennec, en tant que client, valide la recette.
-- **Quand :** à la livraison du MVP, puis à la livraison de la version finale.
+- **Quand :** à chaque démonstration, puis à la livraison de la version finale.
 - **Sur quelle base :** les critères d’acceptation des [fiches de fonctionnalités](#exigences) ; les exigences non fonctionnelles sont vérifiées selon la colonne « Vérification » de la section [3.2](#exigences).
 - **Suivi des anomalies :** toute anomalie est signalée par écrit en citant l’identifiant de l’exigence concernée (par exemple [EF-04.2](#ef-04-2)), puis suivie jusqu’à sa correction.
 
@@ -472,15 +546,24 @@ Les modalités de correction des anomalies après livraison et de demande d’é
 
 ## 9. Questions ouvertes
 
-Ces points ne sont pas encore tranchés et seront clarifiés avec le client.
+Ces points sont clarifiés avec le client au fil des échanges. Les questions résolues sont conservées pour la traçabilité.
 
-| ID | Question | À qui | Parties impactées |
+| ID | Question | Statut | Parties impactées |
 |---|---|---|---|
-| <a id="qo-01"></a>**QO-01** | Dans quel délai maximal après le dernier score le classement final doit-il être disponible ? | Fennec | [O-02](#o-02), [F-05](#f-05), [ENF-02](#enf-02) |
-| <a id="qo-02"></a>**QO-02** | Comment départager deux équipes à égalité de points ? | Fennec | [RM-04](#rm-04), [F-05](#f-05) |
-| <a id="qo-03"></a>**QO-03** | Chaque équipe passe-t-elle par tous les postes ? Que faire s’il y a plus d’équipes que de postes, ou l’inverse ? | Fennec | [F-02](#f-02), [EF-02.1](#ef-02-1), [D-03](#d-03) |
-| <a id="qo-04"></a>**QO-04** | Un poste peut-il accueillir plusieurs équipes en même temps ? ([RM-03](#rm-03) est déduite de l’incident décrit.) | Fennec | [RM-03](#rm-03), [EF-02.2](#ef-02-2), [EF-06.6](#ef-06-6) |
-| <a id="qo-05"></a>**QO-05** | Que signifie exactement « décaler une équipe » : de combien de temps, et avec quelles conséquences sur la suite ? | Fennec | [F-06](#f-06), [EF-06.2](#ef-06-2), [EF-06.4](#ef-06-4) |
+| <a id="qo-01"></a>**QO-01** | Dans quel délai maximal après le dernier score le classement final doit-il être disponible ? | **Résolue** : immédiatement, dès que le dernier score est encodé. | [O-02](#o-02), [F-05](#f-05), [ENF-02](#enf-02) |
+| <a id="qo-02"></a>**QO-02** | Comment départager deux équipes à égalité de points ? | **Ouverte** : le client n’a pas de règle et attend une proposition (il évoque un bonus pour l’équipe « la plus rapide », inapplicable avec des créneaux fixes). Propositions de l’équipe : nombre de scores de 10, puis ex aequo. | [RM-04](#rm-04), [F-05](#f-05) |
+| <a id="qo-03"></a>**QO-03** | Chaque équipe passe-t-elle par tous les postes ? Que faire s’il y a plus d’équipes que de postes ? | **Résolue** : non ; les équipes en surnombre vont au poste d’attente, une fois au plus. | [RM-08](#rm-08), [RM-09](#rm-09), [F-02](#f-02) |
+| <a id="qo-04"></a>**QO-04** | Un poste peut-il accueillir plusieurs équipes en même temps ? | **Résolue** : oui pour les duels (exactement deux équipes), sinon une seule. | [RM-03](#rm-03), [EF-02.2](#ef-02-2), [EF-02.4](#ef-02-4) |
+| <a id="qo-05"></a>**QO-05** | Que signifie exactement « décaler une équipe » : de combien de temps, et avec quelles conséquences sur la suite ? | **Partiellement résolue** : le client veut refaire la suite des rotations à partir du moment de l’imprévu. Lors d’un jeu passé, l’équipe en retard a passé son tour. Reste à préciser : une épreuve manquée est-elle perdue ou reprogrammée ? Les autres équipes sont-elles décalées ? | [F-06](#f-06), [EF-06.2](#ef-06-2), [EF-06.4](#ef-06-4) |
+| <a id="qo-06"></a>**QO-06** | Le créneau de 20 minutes comprend-il l’épreuve de 15 minutes ? Certains postes étant à 10-15 minutes l’un de l’autre, 15 minutes d’épreuve et 15 minutes de marche dépassent 20 minutes. | Ouverte | [RM-06](#rm-06), [F-02](#f-02) |
+| <a id="qo-07"></a>**QO-07** | Une équipe peut-elle refaire un poste qu’elle a déjà fait ? | Ouverte (hypothèse de l’équipe : non) | [RM-09](#rm-09), [EF-02.8](#ef-02-8) |
+| <a id="qo-08"></a>**QO-08** | Comment afficher une épreuve terminée dont le score n’a pas encore été annoncé ? | Ouverte (proposition de l’équipe : état « score en attente », distinct de « jouée ») | [D-03](#d-03), [EF-03.3](#ef-03-3) |
+| <a id="qo-09"></a>**QO-09** | Comment un duel est-il noté : chaque équipe reçoit-elle un score sur 10, ou seul le gagnant marque-t-il des points ? Combien de duels y a-t-il en général ? | Ouverte | [RM-02](#rm-02), [EF-02.4](#ef-02-4), [F-04](#f-04) |
+| <a id="qo-10"></a>**QO-10** | L’énigme finale rapporte-t-elle des points à intégrer au classement ? | Ouverte | [RM-04](#rm-04), [F-05](#f-05) |
+| <a id="qo-11"></a>**QO-11** | Qui peut voir l’écran du QG pendant le jeu ? Le masquage du classement ([F-07](#f-07)) n’a d’intérêt que si d’autres personnes que Fennec peuvent le voir. | Ouverte | [C-03](#c-03), [F-07](#f-07) |
+| <a id="qo-12"></a>**QO-12** | Quand aura lieu le prochain grand jeu ? | Ouverte | [Échéances](#livrables-et-planning) |
+| <a id="qo-13"></a>**QO-13** | Combien d’équipes le poste d’attente peut-il accueillir en même temps ? | Ouverte (hypothèse de l’équipe : pas de limite) | [RM-08](#rm-08), [F-02](#f-02) |
+| <a id="qo-14"></a>**QO-14** | Le client indique que chaque équipe fait 8 à 12 postes ; or un jeu de 14h00 à 17h30 compte au plus 10 créneaux de 20 minutes. Les jeux sont-ils parfois plus longs, ou les créneaux plus courts ? | Ouverte | [RM-06](#rm-06), [RM-07](#rm-07) |
 
 ---
 
@@ -491,17 +574,22 @@ Ces points ne sont pas encore tranchés et seront clarifiés avec le client.
 | Terme | Définition |
 |---|---|
 | Grand jeu | Après-midi de jeu dans les bois : des équipes de jeunes tournent entre une dizaine de postes, autour d’un scénario. |
-| Poste | Lieu où se déroule une épreuve, tenu par un animateur. |
+| Poste | Lieu où se déroule une épreuve, tenu par un animateur. Un poste est simple, duel ou d’attente. |
+| Poste simple | Poste qui accueille une seule équipe à la fois ([RM-03](#rm-03)). |
+| Poste duel | Poste où exactement deux équipes s’affrontent en même temps ([RM-03](#rm-03)). |
+| Poste d’attente | Poste situé au QG, proposant un petit jeu sans points, qui accueille les équipes sans poste sur un créneau ; chaque équipe y passe au plus une fois ([RM-08](#rm-08)). |
 | Épreuve | Activité, sportive ou de réflexion, proposée à un poste ; elle dure 15 minutes ([RM-01](#rm-01)). |
 | Équipe | Groupe de 4 à 6 jeunes qui participent ensemble au grand jeu. |
-| Animateur | Encadrant qui tient un poste et annonce les scores par talkie-walkie. |
+| Animateur | Encadrant qui tient un poste, note le score et l’annonce par talkie-walkie. |
 | QG | Poste de commandement du jeu, où se trouve Fennec avec son ordinateur. |
 | Rotation / planning | Ordre de passage des équipes aux postes, créneau par créneau. |
-| Créneau | Période de 15 minutes pendant laquelle chaque équipe est à un poste. |
+| Créneau | Période de 20 minutes, comprenant l’épreuve et le déplacement, pendant laquelle chaque équipe est à un poste ou au poste d’attente ([RM-06](#rm-06)). |
+| Énigme finale | Épreuve commune à 17h30, au QG, qui clôture le grand jeu. |
 | Score | Points (de 0 à 10) obtenus par une équipe à une épreuve. |
 | Classement | Liste des équipes ordonnée selon leur total de points. |
 | Imprévu | Événement qui perturbe la rotation prévue : fermeture d’un poste ou retard d’une équipe. |
 | MVP | Minimum Viable Product : première version du produit, minimale mais utile (voir [3.1](#exigences)). |
+| TUI / GUI | Interface textuelle (dans un terminal) / interface graphique (fenêtres, boutons). |
 | Recette | Phase de vérification, par le client, que le produit livré respecte les exigences et les critères d’acceptation. |
 
 ---
@@ -510,18 +598,39 @@ Ces points ne sont pas encore tranchés et seront clarifiés avec le client.
 
 ## Annexe A : Synthèse des échanges avec le client
 
-Échanges menés par écrit avec Fennec en octobre 2026. Les éléments suivants ont été confirmés par le client :
+Les transcripts complets des échanges peuvent être joints au dossier sur demande.
+
+### A.1. Première série d’échanges (18/10/2026, menée par Emilien Henskens)
+
+Les éléments suivants ont été confirmés par le client :
 
 - **Contexte :** chef de troupe des Hérons (Wavre), environ 30 jeunes et 10 animateurs ; organisation de grands jeux avec une dizaine de postes dans les bois.
-- **Situation actuelle :** rotation préparée sur feuille quadrillée ; scores annoncés par talkie-walkie, notés et additionnés à la main au QG ; incident du dernier camp (collision, 20 minutes d’attente, classement en retard d’une heure).
+- **Situation actuelle :** rotation préparée sur feuille quadrillée ; scores notés par les animateurs, annoncés par talkie-walkie, puis notés et additionnés à la main au QG ; incident lors d’un jeu de l’année dernière (collision, 20 minutes d’attente, classement en retard d’une heure).
 - **Situation idéale :** des équipes qui tournent sans bousculade, des épreuves de 15 minutes, et un suivi en direct depuis le QG, qui « changerait tout ».
 - **Imprévus :** fermer un poste ou décaler une équipe, puis voir le planning se refaire tout seul sans toucher à ce qui est déjà joué.
 - **Scores :** chaque épreuve donne de 0 à 10 points ; le classement doit se calculer tout seul.
 - **Utilisation :** Fennec seul, au QG, sur ordinateur portable sur batterie, sans Internet.
-- **Équipes :** généralement 6 à 12 équipes de 4 à 6 jeunes ; prochain grand jeu dans trois semaines, « La malédiction du capitaine Barbe-Grise ».
+- **Équipes :** généralement 6 à 12 équipes de 4 à 6 jeunes ; le client annonce le prochain grand jeu « dans trois semaines » : « La malédiction du capitaine Barbe-Grise ».
 - **Périmètre :** exclusions confirmées : communication avec les animateurs (talkie-walkie) et contenu des épreuves (Fennec et son staff).
 
-Les transcripts complets des échanges peuvent être joints au dossier sur demande.
+<a id="annexe-a-2"></a>
+
+### A.2. Deuxième série d’échanges (*[date à compléter]*, menée par Théo Vanroy)
+
+Les éléments suivants ont été apportés ou confirmés par le client :
+
+- **Rotation :** les équipes ne passent pas par tous les postes (8 à 12 postes par équipe selon le client, voir [QO-14](#qo-14)). Les équipes en surnombre vont au poste d’attente au QG, un petit jeu sans points, une seule fois par équipe.
+- **Duels :** certains postes sont des duels qui occupent exactement deux équipes en même temps ; les autres postes accueillent une seule équipe.
+- **Horaires :** un grand jeu dure un après-midi, de 14h00 à 18h00. Fin à heure fixe : à 17h30, retour au QG pour l’énigme finale, puis annonce du classement au feu de camp.
+- **Créneaux :** l’épreuve dure 15 minutes ; certains postes étant éloignés de 10 à 15 minutes, des créneaux de 20 minutes sont prévus (voir [QO-06](#qo-06)).
+- **Retards :** lors d’un jeu passé, une équipe a mis quinze minutes à trouver un poste ; le poste a été fermé et l’équipe a passé son tour, ce qui a décalé tout le planning. Le client souhaite pouvoir refaire la suite des rotations à partir de ce moment, sans toucher à ce qui est joué.
+- **Scores :** pas de règle de départage des égalités (le client attend une proposition) ; souhait de pouvoir corriger un score mal compris en cliquant dessus.
+- **Classement :** il doit être disponible dès que le dernier score tombe. Sur proposition de l’équipe, le client trouve intéressante l’idée d’un classement visible en cours de jeu puis masqué en fin de jeu ([F-07](#f-07)).
+- **Données :** confirmation explicite que l’outil ne gère aucune donnée sur les jeunes eux-mêmes.
+- **Exigences non fonctionnelles :** le client s’en remet à l’équipe pour les valeurs chiffrées ; il souhaite l’outil le plus simple et direct possible.
+- **Démonstration :** l’équipe a annoncé une première démonstration le 16/11/2026.
+
+**Incohérence relevée.** Lors de la première série d’échanges (18/10/2026), le client annonçait « La malédiction du capitaine Barbe-Grise » « dans trois semaines ». Lors de la deuxième, il indique que ce jeu a eu lieu le 12/10/2026. L’équipe retient la seconde réponse et a retiré ce jeu des échéances ; la date du prochain grand jeu est demandée ([QO-12](#qo-12)).
 
 ---
 
@@ -529,18 +638,18 @@ Les transcripts complets des échanges peuvent être joints au dossier sur deman
 
 ## Annexe B : Maquette indicative de l’écran de suivi
 
-Cette maquette illustre le besoin (suivi en direct et classement automatique) ; elle n’impose pas le design final. Exemple à 14h35 : les épreuves jouées affichent leur score entre parenthèses, les épreuves en cours sont en gras, les épreuves à venir n’affichent que l’heure. Elle correspond aux fonctionnalités [F-03](#f-03) et [F-05](#f-05).
+Cette maquette illustre le besoin (suivi en direct et classement automatique) ; elle n’impose pas le design final. Elle est simplifiée : 6 équipes et 6 postes simples, donc ni duel ni poste d’attente. Exemple à 14h45 : les épreuves jouées affichent leur score entre parenthèses, les épreuves en cours sont en gras, les épreuves à venir n’affichent que l’heure de début du créneau. Elle correspond aux fonctionnalités [F-03](#f-03) et [F-05](#f-05).
 
 ### Planning
 
 |  | Poste 1 | Poste 2 | Poste 3 | Poste 4 | Poste 5 | Poste 6 |
 |---|---|---|---|---|---|---|
-| **Équipe 1** | 14h00 (7 pts) | 14h15 (8 pts) | **14h30 (en cours)** | 14h45 | 15h00 | 15h15 |
-| **Équipe 2** | 15h15 | 14h00 (9 pts) | 14h15 (4 pts) | **14h30 (en cours)** | 14h45 | 15h00 |
-| **Équipe 3** | 15h00 | 15h15 | 14h00 (6 pts) | 14h15 (5 pts) | **14h30 (en cours)** | 14h45 |
-| **Équipe 4** | 14h45 | 15h00 | 15h15 | 14h00 (8 pts) | 14h15 (9 pts) | **14h30 (en cours)** |
-| **Équipe 5** | **14h30 (en cours)** | 14h45 | 15h00 | 15h15 | 14h00 (5 pts) | 14h15 (7 pts) |
-| **Équipe 6** | 14h15 (6 pts) | **14h30 (en cours)** | 14h45 | 15h00 | 15h15 | 14h00 (10 pts) |
+| **Équipe 1** | 14h00 (7 pts) | 14h20 (8 pts) | **14h40 (en cours)** | 15h00 | 15h20 | 15h40 |
+| **Équipe 2** | 15h40 | 14h00 (9 pts) | 14h20 (4 pts) | **14h40 (en cours)** | 15h00 | 15h20 |
+| **Équipe 3** | 15h20 | 15h40 | 14h00 (6 pts) | 14h20 (5 pts) | **14h40 (en cours)** | 15h00 |
+| **Équipe 4** | 15h00 | 15h20 | 15h40 | 14h00 (8 pts) | 14h20 (9 pts) | **14h40 (en cours)** |
+| **Équipe 5** | **14h40 (en cours)** | 15h00 | 15h20 | 15h40 | 14h00 (5 pts) | 14h20 (7 pts) |
+| **Équipe 6** | 14h20 (6 pts) | **14h40 (en cours)** | 15h00 | 15h20 | 15h40 | 14h00 (10 pts) |
 
 ### Classement
 
