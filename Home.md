@@ -615,7 +615,7 @@ Les éléments suivants ont été confirmés par le client :
 
 <a id="annexe-a-2"></a>
 
-### A.2. Deuxième série d’échanges (*[date à compléter]*, menée par Théo Vanroy)
+### A.2. Deuxième série d’échanges (02/11, menée par Théo Vanroy)
 
 Les éléments suivants ont été apportés ou confirmés par le client :
 
