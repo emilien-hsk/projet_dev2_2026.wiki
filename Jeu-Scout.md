@@ -19,10 +19,10 @@
 
 ### Déclaration d’usage de l’IA
 
-| Version | Outil | Usage | Contrôle humain |
-|---|---|---|---|
-| 0.1 | *[à compléter par l’équipe]* | *[à compléter]* | *[à compléter]* |
-| 0.2 | Claude Opus 5.5 (Anthropic), via claude.ai | Analyse critique de la v0.1 et des échanges client, rédaction des questions de la deuxième série d’échanges, proposition et rédaction des modifications de cette version. | 
+| Version | Outil | Usage | 
+|---|---|---|
+| 0.1 | Claude Opus 5.5 (Anthropic) | Reformulations demandées par l’équipe et la mise en forme wiki GitHub  |  
+| 0.2 | Claude Opus 5.5 (Anthropic), via claude.ai | Analyse critique de la v0.1 et des échanges client, rédaction des questions de la deuxième série d’échanges, proposition et rédaction des modifications de cette version. 
 
 ## Conventions d’identification
 
