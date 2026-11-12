@@ -10,7 +10,6 @@
 
 | Élément | Outil | Usage |
 |---|---|---|
-| Code de l’itération 2 (F-03, F-04, F-05) et docstrings PRE/POST | Claude Opus 5.5 (Anthropic), via Claude Code | Génération du code et rédaction des spécifications ; le code est identifié comme tel dans ses en-têtes et dans les messages de commit. |
 | Cette page | Claude Opus 5.5 (Anthropic), via Claude Code | Rédaction de la page ; chaque ligne des tableaux a été vérifiée en exécutant le code (102 vérifications). |
 
 ---
