@@ -11,7 +11,6 @@
 
 | Élément | Outil | Usage |
 |---|---|---|
-| Code du MVP (`domaine.py`, `tui.py`) | Claude (Anthropic) | Aide à l’écriture du code. |
 | Cette page | Claude Opus 5.5 (Anthropic), via Claude Code | Rédaction de la page à partir du code du dépôt et du cahier des charges ; les exemples ont été vérifiés en exécutant le code. |
 
 ---
