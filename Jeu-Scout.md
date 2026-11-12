@@ -5,30 +5,22 @@
 ## Informations sur le document
 
 - **Titre :** Cahier des charges de l’outil de gestion des grands jeux scouts
-- **Cadre :** Développement informatique II, projet de groupe (première phase : analyse fonctionnelle)
+- **Cadre :** Développement informatique II, projet de groupe
 - **Auteurs :** HENSKENS Emilien, NANWOUNG KEUZOH Jason, TALA TAWEMBE William, VANROY Théo
 - **Client :** Antoine Dewez, dit « Fennec », chef de troupe des Hérons (éclaireurs de Wavre)
 - **Date de validation par le client :** non validé à ce jour, à compléter après relecture par le client
 
-### Historique des versions
-
-| Version | Date | Modifications |
-|---|---|---|
-| 0.1 | 18/10/2026 | Première version, rédigée à partir de la première série d’échanges avec le client (voir [annexe A](#annexe-a)). |
-| 0.2 | 02/11/2026 | Intégration de la deuxième série d’échanges (voir [annexe A.2](#annexe-a-2)) : créneaux de 20 minutes ([RM-06](#rm-06)), heure de fin du jeu ([RM-07](#rm-07)), postes duels ([RM-03](#rm-03) réécrite), poste d’attente ([RM-08](#rm-08)), correction d’un score ([EF-04.5](#ef-04-5)), détection d’un planning impossible ([EF-02.7](#ef-02-7)), fonctionnalité optionnelle [F-07](#f-07). Questions ouvertes mises à jour (QO-01, QO-03 et QO-04 résolues ; QO-06 à QO-14 ajoutées). Critères d’acceptation et maquette recalculés sur des créneaux de 20 minutes. Correction de la section [Périmètre](#perimetre) (exclusion des données des jeunes désormais confirmée) et des échéances (date de « Barbe-Grise »). |
-| 0.3 | 12/11/2026 | Redéfinition du MVP après sa réalisation : il couvre [F-01](#f-01) et [F-02](#f-02) (sans les postes duels) ; [F-03](#f-03), [F-04](#f-04) et [F-05](#f-05) passent à l’itération suivante (section [3.1](#exigences), fiches F-03 à F-05, [échéances](#livrables-et-planning)). Ce que fait le MVP, le statut de chaque exigence et ses limites figurent sur la page [MVP](MVP). |
-
 ### Déclaration d’usage de l’IA
 
-| Version | Outil | Usage | 
-|---|---|---|
-| 0.1 | Claude Opus 5.5 (Anthropic) | Reformulations demandées par l’équipe et la mise en forme wiki GitHub  |  
-| 0.2 | Claude Opus 5.5 (Anthropic), via claude.ai | Analyse critique de la v0.1 et des échanges client, rédaction des questions de la deuxième série d’échanges, proposition et rédaction des modifications de cette version. 
-| 0.3 | Claude Opus 5.5 (Anthropic), via Claude Code | Comparaison du code du MVP avec le cahier des charges, rédaction des modifications de cette version et de la page [MVP](MVP). |
+| Outil | Usage |
+|---|---|
+| Claude Opus 5.5 (Anthropic) | Reformulations demandées par l’équipe et mise en forme du wiki GitHub. |
+| Claude Opus 5.5 (Anthropic), via claude.ai | Analyse critique du cahier des charges et des échanges avec le client, rédaction des questions de la deuxième série d’échanges, proposition et rédaction de modifications. |
+| Claude Opus 5.5 (Anthropic), via Claude Code | Mise en cohérence du cahier des charges avec le MVP réalisé et avec la modélisation, rédaction de la page [MVP](MVP). |
 
 ## Conventions d’identification
 
-Chaque élément du document reçoit un identifiant unique, utilisé partout (exigences, tests, recette, suivi des anomalies). Dans ce document, chaque identifiant cité est un lien vers sa définition. Un identifiant n’est jamais réattribué : une règle ou une exigence modifiée garde son identifiant, et les modifications sont tracées dans l’historique des versions.
+Chaque élément du document reçoit un identifiant unique, utilisé partout (exigences, tests, recette, suivi des anomalies). Dans ce document, chaque identifiant cité est un lien vers sa définition. Un identifiant n’est jamais réattribué : une règle ou une exigence modifiée garde son identifiant.
 
 | Élément | Format | Exemple |
 |---|---|---|
@@ -124,7 +116,8 @@ L’outil est utilisé par Fennec seul, au QG, sur un ordinateur portable alimen
 | Acteur | Qui, attentes et particularités |
 |---|---|
 | Fennec (utilisateur unique) | Chef de troupe et organisateur des grands jeux. Il attend un tableau qui se met à jour tout seul, une rotation qui se refait quand un imprévu survient, un classement automatique et la possibilité de corriger un score mal compris. Il travaille au QG pendant le jeu, en recevant les scores par talkie-walkie : l’outil doit donc pouvoir être manipulé rapidement. Il utilise surtout l’ordinateur pour le planning et souhaite l’outil le plus simple et direct possible (« qu’on clique, qu’on encode, et que ça tourne »). |
-| Animateurs (acteurs externes) | Annoncent les scores par talkie-walkie ; n’ont aucun accès à l’outil. |
+
+Les animateurs ne sont pas des acteurs : ils n’utilisent pas l’outil et communiquent avec Fennec par talkie-walkie. Ils figurent parmi les [parties prenantes](#contexte).
 
 <a id="perimetre"></a>
 
@@ -196,7 +189,7 @@ Ce premier produit permet à Fennec de préparer un jeu et d’obtenir une rotat
 
 Dans le MVP, la rotation ([F-02](#f-02)) gère les postes simples et le poste d’attente ; les postes duels ([EF-01.7](#ef-01-7), [EF-02.4](#ef-02-4)) sont ajoutés à l’itération suivante, car ils compliquent sensiblement l’algorithme de rotation et dépendent d’une question encore ouverte ([QO-09](#qo-09)). En attendant, un duel peut être encodé comme poste simple.
 
-Le suivi en direct ([F-03](#f-03)), l’encodage et la correction des scores ([F-04](#f-04)) et le classement ([F-05](#f-05)), initialement prévus dans le MVP (version 0.2), passent à l’itération suivante ; ils répondront aux objectifs [O-02](#o-02) et [O-04](#o-04). [F-06](#f-06), dont le recalcul du planning est la partie la plus complexe, vient également à l’itération suivante ; en attendant, Fennec gère manuellement les imprévus. Ce découpage permet une démonstration rapide à Fennec pour vérifier que la rotation répond à son besoin.
+Le suivi en direct ([F-03](#f-03)), l’encodage et la correction des scores ([F-04](#f-04)) et le classement ([F-05](#f-05)) viennent à l’itération suivante ; ils répondront aux objectifs [O-02](#o-02) et [O-04](#o-04). [F-06](#f-06), dont le recalcul du planning est la partie la plus complexe, vient également à l’itération suivante ; en attendant, Fennec gère manuellement les imprévus. Ce découpage permet une démonstration rapide à Fennec pour vérifier que la rotation répond à son besoin.
 
 Ce que fait le MVP, le statut de chaque exigence et ses limites connues figurent sur la page [MVP](MVP).
 
@@ -216,8 +209,8 @@ Avant le jeu, Fennec encode le nom du jeu, les équipes participantes, les poste
 
 | ID | Exigence |
 |---|---|
-| <a id="ef-01-1"></a>**EF-01.1** | Le système permet à Fennec d’encoder les équipes d’un grand jeu ([D-01](#d-01)). |
-| <a id="ef-01-2"></a>**EF-01.2** | Le système permet à Fennec d’encoder les postes d’un grand jeu ([D-02](#d-02)). |
+| <a id="ef-01-1"></a>**EF-01.1** | Le système permet à Fennec d’encoder les équipes d’un grand jeu, chacune sous un nom unique, sans tenir compte des majuscules ([D-01](#d-01)). |
+| <a id="ef-01-2"></a>**EF-01.2** | Le système permet à Fennec d’encoder les postes d’un grand jeu, chacun sous un nom unique, sans tenir compte des majuscules ([D-02](#d-02)). |
 | <a id="ef-01-3"></a>**EF-01.3** | Le système permet à Fennec d’indiquer l’heure de début du jeu ([D-06](#d-06)). |
 | <a id="ef-01-4"></a>**EF-01.4** | Le système permet à Fennec de donner un nom au grand jeu ([D-06](#d-06)). |
 | <a id="ef-01-5"></a>**EF-01.5** | Le système permet de gérer au moins 12 équipes dans un même jeu ([D-01](#d-01)). |
@@ -230,7 +223,9 @@ Avant le jeu, Fennec encode le nom du jeu, les équipes participantes, les poste
 | Exigence | Situation | Résultat attendu |
 |---|---|---|
 | [EF-01.1](#ef-01-1) | Fennec encode 8 équipes. | Les 8 équipes figurent dans la liste, chacune une seule fois. |
+| [EF-01.1](#ef-01-1) | Fennec encode l’équipe « Loups », puis « loups ». | Le second nom est refusé avec un message ; la liste ne contient qu’une équipe « Loups ». |
 | [EF-01.2](#ef-01-2) | Fennec encode 10 postes. | Les 10 postes figurent dans la liste, tous à l’état ouvert. |
+| [EF-01.2](#ef-01-2) | Fennec encode deux fois le poste « Corde ». | Le second encodage est refusé avec un message ; la liste ne contient qu’un poste « Corde ». |
 | [EF-01.3](#ef-01-3) | Fennec indique 14h00 comme heure de début. | 14h00 est l’heure du premier créneau du planning ([F-02](#f-02)). |
 | [EF-01.4](#ef-01-4) | Fennec saisit le nom « La malédiction du capitaine Barbe-Grise ». | Ce nom est affiché sur l’écran de planning. |
 | [EF-01.5](#ef-01-5) | Fennec encode 12 équipes. | Les 12 équipes sont acceptées sans erreur. |
@@ -274,7 +269,7 @@ Crée [D-01](#d-01), [D-02](#d-02) et [D-06](#d-06).
 | [EF-02.3](#ef-02-3) | Le planning est établi et le jeu n’a pas commencé. | Fennec voit, pour chaque équipe, tous ses passages avec le poste et l’heure. |
 | [EF-02.4](#ef-02-4) | 4 équipes, 1 poste duel et 2 postes simples, début à 14h00, fin à 15h00. | Sur chacun des 3 créneaux, le poste duel a exactement deux équipes ou aucune. |
 | [EF-02.5](#ef-02-5) | 7 équipes, 6 postes simples, début à 14h00, fin à 16h20 (7 créneaux). | Sur chaque créneau, une équipe est au poste d’attente ; chaque équipe y passe exactement une fois. |
-| [EF-02.6](#ef-02-6) | 6 équipes, 6 postes simples, début à 14h00, fin à 17h30. | Le planning compte 10 créneaux ; le dernier va de 17h00 à 17h20. |
+| [EF-02.6](#ef-02-6) | 10 équipes, 10 postes simples, début à 14h00, fin à 17h30. | Le planning compte 10 créneaux ; le dernier va de 17h00 à 17h20, aucun ne se termine après 17h30. |
 | [EF-02.7](#ef-02-7) | 12 équipes, 10 postes simples, début à 14h00, fin à 17h30 (10 créneaux, donc 20 passages au poste d’attente nécessaires pour 12 équipes). | Aucun planning n’est produit ; un message explique que le nombre de postes est insuffisant pour le nombre d’équipes. |
 | [EF-02.8](#ef-02-8) | Même planning que pour [EF-02.1](#ef-02-1). | Aucune équipe n’a deux passages au même poste. |
 
@@ -334,7 +329,7 @@ Quand une animatrice ou un animateur annonce un score par talkie-walkie, Fennec 
 
 | ID | Exigence |
 |---|---|
-| <a id="ef-04-1"></a>**EF-04.1** | Le système permet à Fennec d’encoder le score d’une équipe pour une épreuve jouée ([D-04](#d-04)). |
+| <a id="ef-04-1"></a>**EF-04.1** | Le système permet à Fennec d’encoder le score d’une équipe pour une épreuve dont le créneau a commencé ([D-04](#d-04)). |
 | <a id="ef-04-2"></a>**EF-04.2** | Le système refuse un score inférieur à 0 ([RM-02](#rm-02)). |
 | <a id="ef-04-3"></a>**EF-04.3** | Le système refuse un score supérieur à 10 ([RM-02](#rm-02)). |
 | <a id="ef-04-4"></a>**EF-04.4** | Le système n’enregistre qu’un seul score par épreuve d’une équipe : un nouvel encodage pour une épreuve déjà notée ne crée pas de second score ([D-04](#d-04)). |
@@ -514,14 +509,14 @@ Livrables proposés par l’équipe, à confirmer lors de la validation :
 
 | Date | Échéance | Statut |
 |---|---|---|
-| 18/10/2026 | Remise du cahier des charges, version 0.1 (première échéance du projet). | Réalisée |
+| 18/10/2026 | Remise du cahier des charges (première échéance du projet). | Réalisée |
 | TP de la semaine 7 | Démonstration du MVP en TUI ([F-01](#f-01) et [F-02](#f-02)). | MVP codé (dépôt GitHub, 03/11/2026) |
 | 16/11/2026 | Première démonstration au client (nouvelles fonctionnalités TUI et première ébauche de GUI). | Annoncée au client |
 | Semaine 12 | Deuxième démonstration au client (TUI et GUI fonctionnelles). | Calendrier du cours |
 | Janvier 2027 | Version finale ([F-01](#f-01) à [F-06](#f-06), [F-07](#f-07) si confirmée) et défense. | Calendrier du cours |
 | À déterminer | Prochain grand jeu du client. | Date inconnue ([QO-12](#qo-12)) |
 
-Le grand jeu « La malédiction du capitaine Barbe-Grise » ne figure plus dans les échéances : lors de la deuxième série d’échanges, le client a indiqué qu’il avait eu lieu le 12/10/2026 (voir [annexe A.2](#annexe-a-2)).
+Le grand jeu « La malédiction du capitaine Barbe-Grise » a eu lieu le 12/10/2026 (voir [annexe A.2](#annexe-a-2)) ; il sert de jeu d’exemple dans le MVP.
 
 ### 6.3. Retours vers le client
 
@@ -570,6 +565,8 @@ Ces points sont clarifiés avec le client au fil des échanges. Les questions r�
 | <a id="qo-12"></a>**QO-12** | Quand aura lieu le prochain grand jeu ? | Ouverte | [Échéances](#livrables-et-planning) |
 | <a id="qo-13"></a>**QO-13** | Combien d’équipes le poste d’attente peut-il accueillir en même temps ? | Ouverte (hypothèse de l’équipe : pas de limite) | [RM-08](#rm-08), [F-02](#f-02) |
 | <a id="qo-14"></a>**QO-14** | Le client indique que chaque équipe fait 8 à 12 postes ; or un jeu de 14h00 à 17h30 compte au plus 10 créneaux de 20 minutes. Les jeux sont-ils parfois plus longs, ou les créneaux plus courts ? | Ouverte | [RM-06](#rm-06), [RM-07](#rm-07) |
+| <a id="qo-15"></a>**QO-15** | Quand un poste est fermé pendant un créneau, que deviennent les équipes qui s’y trouvent ? | Ouverte (hypothèse de l’équipe : leur passage est conservé tel quel, les équipes étant sur place) | [F-06](#f-06), [EF-06.3](#ef-06-3), [EF-06.5](#ef-06-5) |
+| <a id="qo-16"></a>**QO-16** | Si la fermeture d’un poste rend toute rotation impossible, le comportement proposé (refus, poste maintenu ouvert, planning inchangé) convient-il à Fennec ? | Ouverte (proposition de l’équipe) | [F-06](#f-06), [EF-06.6](#ef-06-6) |
 
 ---
 

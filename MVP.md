@@ -3,7 +3,7 @@
 **Outil de gestion des grands jeux scouts des Hérons, éclaireurs de Wavre**
 
 - **Auteurs :** HENSKENS Emilien, NANWOUNG KEUZOH Jason, TALA TAWEMBE William, VANROY Théo
-- **Base :** [cahier des charges](Jeu-Scout), version 0.3, et [modélisation](Mod%C3%A9lisation). Les identifiants cités (F-xx, EF-xx.y, RM-xx, ENF-xx, QO-xx) renvoient au cahier des charges.
+- **Base :** [cahier des charges](Jeu-Scout) et [modélisation](Mod%C3%A9lisation). Les identifiants cités (F-xx, EF-xx.y, RM-xx, ENF-xx, QO-xx) renvoient au cahier des charges.
 - **Code :** dépôt [emilien-hsk/projet_dev2_2026](https://github.com/emilien-hsk/projet_dev2_2026), fichiers `domaine.py` et `tui.py` (version du 03/11/2026).
 - **Périmètre :** [F-01](Jeu-Scout#f-01) et [F-02](Jeu-Scout#f-02), sans les postes duels.
 
@@ -23,7 +23,7 @@
 3. [Organisation du code](#code)
 4. [Algorithme de rotation](#rotation)
 5. [Statut des exigences](#statut)
-6. [Écarts avec la modélisation](#ecarts)
+6. [Lien avec la modélisation](#modelisation)
 7. [Limites connues et suite](#suite)
 
 ---
@@ -136,66 +136,7 @@ Cette séparation suit la contrainte C-07 : la future interface graphique pourra
 
 ### 3.1. Classes implémentées
 
-```mermaid
-classDiagram
-    direction TB
-
-    class GrandJeu {
-        +nom : str
-        +debut : datetime
-        +fin : datetime
-        +GrandJeu(nom : str, debut : datetime, fin : datetime)
-        +ajouter_equipe(nom : str) None
-        +ajouter_poste(nom : str) None
-        +verifier_nom(nom : str, deja_la : list) str
-        +calculer_rotation() None
-        +a_une_rotation() bool
-        +passages_de(equipe : Equipe) list~Passage~
-        +equipe_au_poste(poste : Poste, creneau : Creneau) Equipe [0..1]
-    }
-
-    class Equipe {
-        +nom : str
-        +Equipe(nom : str)
-    }
-
-    class Poste {
-        +nom : str
-        +attente : bool
-        +Poste(nom : str, attente : bool = False)
-    }
-
-    class Creneau {
-        +debut : datetime
-        +fin : datetime
-        +Creneau(debut : datetime)
-    }
-
-    class Passage {
-        +Passage(equipe : Equipe, poste : Poste, creneau : Creneau)
-    }
-
-    class Exception
-    class ErreurJeu {
-        <<exception>>
-    }
-
-    GrandJeu "1 jeu" *--> "0..* equipes" Equipe : réunit
-    GrandJeu "1 jeu" *--> "0..* postes" Poste : comporte
-    GrandJeu "1 jeu" --> "0..* positions" Poste : postes + attente
-    GrandJeu "1 jeu" *--> "0..* creneaux" Creneau : découpe le jeu en
-    GrandJeu "1 jeu" *--> "0..* passages" Passage : contient
-    Passage "0..* passages" --> "1 equipe" Equipe : concerne
-    Passage "0..* passages" --> "1 poste" Poste : a lieu à
-    Passage "0..* passages" --> "1 creneau" Creneau : se déroule pendant
-    Exception <|-- ErreurJeu
-    GrandJeu ..> ErreurJeu : lève
-
-    note for Creneau "fin = debut + DUREE_CRENEAU (20 minutes, constante du module)\naffiché sous la forme 14h00-14h20"
-    note for Poste "attente = True uniquement pour le poste\n« Attente (QG) », créé par calculer_rotation()"
-```
-
-*`positions` contient les postes encodés et, si nécessaire, le poste d’attente. Les listes `creneaux`, `passages` et `positions` sont vides tant que la rotation n’a pas été calculée.*
+Le diagramme des classes du MVP se trouve dans la [Modélisation, section 3.1](Mod%C3%A9lisation#31-classes-du-mvp) : il correspond exactement à `domaine.py`. Les attributs et méthodes prévus pour les itérations suivantes figurent dans la section 3.2 de la même page.
 
 ### 3.2. Méthodes et exigences
 
@@ -203,7 +144,7 @@ classDiagram
 |---|---|---|
 | `GrandJeu(nom, debut, fin)` | Crée le jeu ; refuse une heure de fin qui n’est pas après l’heure de début. | EF-01.3, EF-01.4, RM-07 |
 | `ajouter_equipe(nom)`, `ajouter_poste(nom)` | Ajoutent une équipe ou un poste, après contrôle du nom par `verifier_nom`. | EF-01.1, EF-01.2, EF-01.5, EF-01.6 |
-| `verifier_nom(nom, deja_la)` | Retire les espaces autour du nom, refuse un nom vide ou déjà présent (sans tenir compte des majuscules) et renvoie le nom nettoyé. | EF-01.1, EF-01.2 (unicité des noms, section 6 de la Modélisation) |
+| `verifier_nom(nom, deja_la)` | Retire les espaces autour du nom, refuse un nom vide ou déjà présent (sans tenir compte des majuscules) et renvoie le nom nettoyé. | EF-01.1, EF-01.2 |
 | `calculer_rotation()` | Contrôle la configuration, ajoute le poste d’attente si nécessaire, découpe le jeu en créneaux et crée les passages (voir la [section 4](#rotation)). | EF-02.1, EF-02.2, EF-02.5 à EF-02.8, RM-06 à RM-09 |
 | `a_une_rotation()` | Indique si une rotation a été calculée ; l’interface bloque les choix 3 à 5 sinon. | — |
 | `passages_de(equipe)` | Renvoie les passages d’une équipe, dans l’ordre des créneaux. | EF-02.3 |
@@ -259,7 +200,7 @@ classDiagram
 
 | Exigence | Statut | Remarque |
 |---|---|---|
-| [EF-01.1](Jeu-Scout#ef-01-1) | Réalisée | Équipes encodées une à une ; un nom vide ou en double est refusé. |
+| [EF-01.1](Jeu-Scout#ef-01-1) | Réalisée | Équipes encodées une à une ; un nom vide ou déjà utilisé (sans tenir compte des majuscules) est refusé. |
 | [EF-01.2](Jeu-Scout#ef-01-2) | Réalisée | Postes encodés un à un, avec les mêmes contrôles. L’état ouvert ou fermé d’un poste n’existe pas encore (F-06). |
 | [EF-01.3](Jeu-Scout#ef-01-3) | Réalisée | Le premier créneau commence à l’heure de début. |
 | [EF-01.4](Jeu-Scout#ef-01-4) | Réalisée | Le nom du jeu est affiché dans le message de confirmation de la rotation et en tête de `planning.txt`. Il n’est pas répété dans les plannings affichés par les choix 3 et 4. |
@@ -277,7 +218,7 @@ classDiagram
 | [EF-02.3](Jeu-Scout#ef-02-3) | Réalisée | Planning par équipe (choix 3), par poste (choix 4) et dans `planning.txt` (choix 5). |
 | [EF-02.4](Jeu-Scout#ef-02-4) | Hors MVP | Postes duels. |
 | [EF-02.5](Jeu-Scout#ef-02-5) | Réalisée | Au plus une équipe par créneau au poste d’attente, et chaque équipe y passe au plus une fois. Avec la situation du critère d’acceptation (7 équipes, 6 postes, de 14h00 à 16h20), chaque équipe y passe exactement une fois. |
-| [EF-02.6](Jeu-Scout#ef-02-6) | Réalisée | Aucun créneau ne se termine après l’heure de fin. La situation du critère d’acceptation actuel (6 équipes, 6 postes, de 14h00 à 17h30) donne 6 créneaux, jusqu’à 16h00, et non 10 : comme relevé en section 6 de la Modélisation, 10 créneaux sont impossibles sans refaire de poste. Le critère de remplacement proposé (10 équipes, 10 postes) donne bien 10 créneaux, le dernier de 17h00 à 17h20. |
+| [EF-02.6](Jeu-Scout#ef-02-6) | Réalisée | Aucun créneau ne se termine après l’heure de fin. Situation du critère d’acceptation (10 équipes, 10 postes, de 14h00 à 17h30) : 10 créneaux, le dernier de 17h00 à 17h20. La rotation dure toutefois au plus un tour : 6 équipes et 6 postes sur la même durée donnent 6 créneaux, jusqu’à 16h00 ([section 4](#rotation)). |
 | [EF-02.7](Jeu-Scout#ef-02-7) | Partielle | Un message donne la cause dans trois cas : aucune équipe ou aucun poste, plus d’une équipe de plus que de postes, jeu trop court pour un créneau. La situation du critère d’acceptation (12 équipes, 10 postes, de 14h00 à 17h30) est bien refusée. Le MVP refuse toutefois aussi des configurations réalisables : son poste d’attente n’accueille qu’une équipe par créneau, alors que l’hypothèse de QO-13 ne limite pas sa capacité (par exemple 12 équipes, 10 postes et un seul créneau). |
 | [EF-02.8](Jeu-Scout#ef-02-8) | Réalisée | Garantie par la rotation en décalage ([section 4](#rotation)). |
 
@@ -297,31 +238,13 @@ Toutes les exigences de F-03 à F-07 sont *hors MVP*.
 
 ---
 
-<a id="ecarts"></a>
+<a id="modelisation"></a>
 
-## 6. Écarts avec la modélisation
+## 6. Lien avec la modélisation
 
-La [modélisation](Mod%C3%A9lisation) décrit la conception cible du produit complet. Le MVP en implémente une version simplifiée, limitée à F-01 et F-02. Lors des prochaines itérations, il faudra, pour chaque écart, soit faire évoluer le code vers le modèle, soit mettre à jour la modélisation.
+Le diagramme de classes de la [Modélisation](Mod%C3%A9lisation#3-diagramme-de-classes) est aligné sur ce code : la section 3.1 décrit exactement `domaine.py`, la section 3.2 les attributs et méthodes à ajouter pour les itérations suivantes. Les diagrammes de séquence SD-F01 et SD-F02 décrivent le déroulement réel de `GrandJeu(...)`, `ajouter_equipe`, `ajouter_poste` et `calculer_rotation()`. Comme prévu par la modélisation, le domaine ne fait ni `print` ni `input` et signale les erreurs par une seule exception, `ErreurJeu`.
 
-| Modélisation | MVP (`domaine.py`) | Commentaire |
-|---|---|---|
-| `GenerateurPlanning.generer()` et classe `Planning` | Méthode `GrandJeu.calculer_rotation()` ; créneaux et passages stockés dans `GrandJeu.creneaux` et `GrandJeu.passages` | Un seul algorithme, sans duels ni recalcul après imprévu. |
-| `GrandJeu.etablir_planning(generateur)` | `GrandJeu.calculer_rotation()`, sans paramètre | Le générateur n’existe pas encore. |
-| `GrandJeu.creneaux()`, méthode | `GrandJeu.creneaux`, attribut rempli par `calculer_rotation()` | — |
-| `heure_debut`, `heure_fin` | `debut`, `fin` | Renommage. |
-| `TypePoste` (SIMPLE, DUEL, ATTENTE), `Poste.accepte()`, `Poste.est_attente()` | Booléen `Poste.attente` | Pas de postes duels dans le MVP. |
-| `Poste.ouvert`, `fermer()`, `rouvrir()` | Absents | F-06 hors MVP. |
-| `Creneau.index`, `contient()`, `a_commence()` | Absents : `Creneau` n’a que `debut`, `fin` et son affichage | Utiles pour le suivi en direct (F-03). |
-| `Passage.score`, `encoder_score()`, `corriger_score()`, `peut_recevoir_score()`, `etat()` et `EtatPassage` | Absents : un `Passage` relie seulement une équipe, un poste et un créneau | F-03 et F-04 hors MVP. |
-| `Classement` et `LigneClassement` | Absents | F-05 hors MVP. |
-| Exceptions spécialisées (`NomDejaUtiliseError`, `PlanningImpossibleError`…) | Une seule exception, `ErreurJeu`, dont le message en français donne la cause | — |
-| Attributs privés exposés en lecture par `@property` | Attributs publics | — |
-| Heure courante passée en paramètre (`maintenant`) | Sans objet | Aucune fonctionnalité du MVP ne dépend de l’heure courante. |
-| — | Ajouts : `GrandJeu.positions` (postes et poste d’attente), `verifier_nom()`, `a_une_rotation()`, `passages_de()`, `equipe_au_poste()` | Besoins de l’interface et du contrôle des noms. |
-
-**Principes respectés.** Comme prévu par la modélisation (section 3.3), le domaine ne fait ni `print` ni `input` et signale les erreurs par une exception. L’unicité des noms d’équipes et de postes, demandée en section 6 de la Modélisation, est contrôlée.
-
-**Choix d’interface.** La section 6 de la Modélisation laissait ouvert le choix de l’interface en terminal. Le MVP utilise `input()` et `print()` : le suivi en direct (F-03) étant reporté, le rafraîchissement automatique (EF-03.4) n’est pas encore nécessaire. Ce choix sera à revoir pour F-03.
+**Choix d’interface.** Le MVP utilise `input()` et `print()` : le suivi en direct (F-03) étant prévu à l’itération suivante, le rafraîchissement automatique (EF-03.4) n’est pas encore nécessaire. Ce choix sera à revoir pour F-03.
 
 ---
 
