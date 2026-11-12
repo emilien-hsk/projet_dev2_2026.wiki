@@ -16,6 +16,7 @@
 |---|---|---|
 | 0.1 | 18/10/2026 | Première version, rédigée à partir de la première série d’échanges avec le client (voir [annexe A](#annexe-a)). |
 | 0.2 | 02/11/2026 | Intégration de la deuxième série d’échanges (voir [annexe A.2](#annexe-a-2)) : créneaux de 20 minutes ([RM-06](#rm-06)), heure de fin du jeu ([RM-07](#rm-07)), postes duels ([RM-03](#rm-03) réécrite), poste d’attente ([RM-08](#rm-08)), correction d’un score ([EF-04.5](#ef-04-5)), détection d’un planning impossible ([EF-02.7](#ef-02-7)), fonctionnalité optionnelle [F-07](#f-07). Questions ouvertes mises à jour (QO-01, QO-03 et QO-04 résolues ; QO-06 à QO-14 ajoutées). Critères d’acceptation et maquette recalculés sur des créneaux de 20 minutes. Correction de la section [Périmètre](#perimetre) (exclusion des données des jeunes désormais confirmée) et des échéances (date de « Barbe-Grise »). |
+| 0.3 | 12/11/2026 | Redéfinition du MVP après sa réalisation : il couvre [F-01](#f-01) et [F-02](#f-02) (sans les postes duels) ; [F-03](#f-03), [F-04](#f-04) et [F-05](#f-05) passent à l’itération suivante (section [3.1](#exigences), fiches F-03 à F-05, [échéances](#livrables-et-planning)). Ce que fait le MVP, le statut de chaque exigence et ses limites figurent sur la page [MVP](MVP). |
 
 ### Déclaration d’usage de l’IA
 
@@ -23,6 +24,7 @@
 |---|---|---|
 | 0.1 | Claude Opus 5.5 (Anthropic) | Reformulations demandées par l’équipe et la mise en forme wiki GitHub  |  
 | 0.2 | Claude Opus 5.5 (Anthropic), via claude.ai | Analyse critique de la v0.1 et des échanges client, rédaction des questions de la deuxième série d’échanges, proposition et rédaction des modifications de cette version. 
+| 0.3 | Claude Opus 5.5 (Anthropic), via Claude Code | Comparaison du code du MVP avec le cahier des charges, rédaction des modifications de cette version et de la page [MVP](MVP). |
 
 ## Conventions d’identification
 
@@ -182,17 +184,21 @@ Les données sont décrites telles que le client les voit. Aucune donnée person
 |---|---|---|---|---|
 | [F-01](#f-01) | Préparer un grand jeu (équipes, postes, heures de début et de fin) | Fennec | Indispensable | Oui |
 | [F-02](#f-02) | Établir la rotation des équipes entre les postes | Fennec | Indispensable | Oui, sans les postes duels |
-| [F-03](#f-03) | Suivre le déroulement du jeu en direct | Fennec | Indispensable | Oui |
-| [F-04](#f-04) | Encoder et corriger le score d’une équipe | Fennec | Indispensable | Oui |
-| [F-05](#f-05) | Consulter le classement | Fennec | Indispensable | Oui |
+| [F-03](#f-03) | Suivre le déroulement du jeu en direct | Fennec | Indispensable | Non (itération suivante) |
+| [F-04](#f-04) | Encoder et corriger le score d’une équipe | Fennec | Indispensable | Non (itération suivante) |
+| [F-05](#f-05) | Consulter le classement | Fennec | Indispensable | Non (itération suivante) |
 | [F-06](#f-06) | Gérer un imprévu : fermer un poste ou décaler une équipe | Fennec | Indispensable | Non (itération suivante) |
 | [F-07](#f-07) | Masquer le classement en fin de jeu | Fennec | Optionnelle | Non |
 
-#### Minimum Viable Product (MVP) : F-01 à F-05
+#### Minimum Viable Product (MVP) : F-01 et F-02
 
-Ce premier produit permet à Fennec de préparer un jeu, d’obtenir une rotation sans collision, de la suivre en direct, d’encoder et de corriger les scores et de lire un classement calculé automatiquement. Il répond ainsi à trois des quatre objectifs ([O-01](#o-01), [O-02](#o-02), [O-04](#o-04)) et reste cohérent : un jeu complet peut se dérouler avec lui dans des conditions normales.
+Ce premier produit permet à Fennec de préparer un jeu et d’obtenir une rotation sans collision, qu’il peut consulter par équipe ou par poste et imprimer avant le jeu. Il répond ainsi à l’objectif [O-01](#o-01) et reste cohérent : un jeu complet peut se dérouler avec lui, les scores et le classement restant gérés sur papier comme aujourd’hui.
 
-Dans le MVP, la rotation ([F-02](#f-02)) gère les postes simples et le poste d’attente ; les postes duels ([EF-02.4](#ef-02-4)) sont ajoutés à l’itération suivante, car ils compliquent sensiblement l’algorithme de rotation et dépendent d’une question encore ouverte ([QO-09](#qo-09)). En attendant, un duel peut être encodé comme poste simple. [F-06](#f-06), dont le recalcul du planning est la partie la plus complexe, vient également à l’itération suivante ; en attendant, Fennec gère manuellement les imprévus. Ce découpage permet une démonstration rapide à Fennec pour vérifier que la solution répond à son besoin.
+Dans le MVP, la rotation ([F-02](#f-02)) gère les postes simples et le poste d’attente ; les postes duels ([EF-01.7](#ef-01-7), [EF-02.4](#ef-02-4)) sont ajoutés à l’itération suivante, car ils compliquent sensiblement l’algorithme de rotation et dépendent d’une question encore ouverte ([QO-09](#qo-09)). En attendant, un duel peut être encodé comme poste simple.
+
+Le suivi en direct ([F-03](#f-03)), l’encodage et la correction des scores ([F-04](#f-04)) et le classement ([F-05](#f-05)), initialement prévus dans le MVP (version 0.2), passent à l’itération suivante ; ils répondront aux objectifs [O-02](#o-02) et [O-04](#o-04). [F-06](#f-06), dont le recalcul du planning est la partie la plus complexe, vient également à l’itération suivante ; en attendant, Fennec gère manuellement les imprévus. Ce découpage permet une démonstration rapide à Fennec pour vérifier que la rotation répond à son besoin.
+
+Ce que fait le MVP, le statut de chaque exigence et ses limites connues figurent sur la page [MVP](MVP).
 
 ---
 
@@ -280,7 +286,7 @@ Lit [D-01](#d-01), [D-02](#d-02) et [D-06](#d-06) ; crée [D-03](#d-03).
 
 ### F-03 : Suivre le déroulement du jeu en direct
 
-**Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Oui.
+**Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Non (itération suivante).
 
 #### Description
 
@@ -318,7 +324,7 @@ Voir l'[annexe B](#annexe-b) (écran de suivi).
 
 ### F-04 : Encoder et corriger le score d’une équipe
 
-**Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Oui.
+**Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Non (itération suivante).
 
 #### Description
 
@@ -354,7 +360,7 @@ Lit [D-03](#d-03) ; crée et modifie [D-04](#d-04).
 
 ### F-05 : Consulter le classement
 
-**Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Oui.
+**Acteur(s) :** Fennec. **Priorité :** Indispensable. **MVP :** Non (itération suivante).
 
 #### Description
 
@@ -509,7 +515,7 @@ Livrables proposés par l’équipe, à confirmer lors de la validation :
 | Date | Échéance | Statut |
 |---|---|---|
 | 18/10/2026 | Remise du cahier des charges, version 0.1 (première échéance du projet). | Réalisée |
-| TP de la semaine 7 | Démonstration du MVP en TUI ([F-01](#f-01) à [F-05](#f-05)). | Calendrier du cours |
+| TP de la semaine 7 | Démonstration du MVP en TUI ([F-01](#f-01) et [F-02](#f-02)). | MVP codé (dépôt GitHub, 03/11/2026) |
 | 16/11/2026 | Première démonstration au client (nouvelles fonctionnalités TUI et première ébauche de GUI). | Annoncée au client |
 | Semaine 12 | Deuxième démonstration au client (TUI et GUI fonctionnelles). | Calendrier du cours |
 | Janvier 2027 | Version finale ([F-01](#f-01) à [F-06](#f-06), [F-07](#f-07) si confirmée) et défense. | Calendrier du cours |

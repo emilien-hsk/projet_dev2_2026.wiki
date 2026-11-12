@@ -2,14 +2,16 @@
 **Outil de gestion des grands jeux scouts des Hérons, éclaireurs de Wavre**
  
 - **Auteurs :** HENSKENS Emilien, NANWOUNG KEUZOH Jason, TALA TAWEMBE William, VANROY Théo
-- **Base :** [cahier des charges](Home), version 0.2. Chaque élément de cette page renvoie aux identifiants du cahier des charges (F-xx, EF-xx.y, RM-xx, D-xx).
+- **Base :** [cahier des charges](Jeu-Scout), version 0.2. Chaque élément de cette page renvoie aux identifiants du cahier des charges (F-xx, EF-xx.y, RM-xx, D-xx).
 - **Outil :** diagrammes au format Mermaid, rendus directement par GitHub.
 - **Périmètre :** conformément au cours, cette première itération de conception ne modélise que le domaine. L’interface utilisateur et la persistance seront modélisées lors d’une seconde itération.
+- **MVP :** depuis la version 0.3 du cahier des charges, le MVP est limité à F-01 et F-02. Il implémente une version simplifiée de ce modèle ; voir la page [MVP](MVP#ecarts).
 ### Déclaration d’usage de l’IA
  
 | Outil | Usage |
 |---|---|
 | Claude Opus 5.5 (Anthropic), via claude.ai | Aide à la création des diagrammes, des fiches de cas d’utilisation et des textes de justification, à partir du cahier des charges v0.2 et du support de cours « Étape de conception et de modélisation ». |
+| Claude Opus 5.5 (Anthropic), via Claude Code | Mise à jour après la réalisation du MVP : renvoi vers les écarts entre le modèle et le code, choix de l’interface du MVP, correction du lien vers le cahier des charges. |
  
 ---
  
@@ -344,7 +346,7 @@ classDiagram
 - L’interface (TUI puis GUI) et la persistance (ENF-04) seront modélisées lors de la seconde itération.
 - La méthode correspondant au décalage d’une équipe (EF-06.2) sera ajoutée quand QO-05 sera tranchée.
 - Le masquage du classement (F-07) sera modélisé s’il est confirmé (QO-11).
-- Dans le MVP, les méthodes `fermer_poste`, `passages_figes` et `rouvrir` (F-06) ne sont pas implémentées.
+- Le MVP (F-01 et F-02) implémente une version simplifiée de ce diagramme : les écarts entre le modèle et le code sont décrits sur la page [MVP](MVP#ecarts).
 ---
  
 ## 4. Diagrammes de séquence
@@ -590,5 +592,5 @@ La modélisation a fait apparaître les points suivants, à intégrer dans la ve
 - **EF-01.1 et EF-01.2 :** l’unicité des noms d’équipes et de postes, sous-entendue par le critère d’acceptation, devient une exigence explicite.
 - **Nouvelle question ouverte :** quand un poste est fermé pendant un créneau, que deviennent les équipes qui s’y trouvent ? Hypothèse retenue (F-06 Fermer un poste) : leur passage est conservé tel quel.
 - **Nouvelle question ouverte :** si la fermeture d’un poste rend toute rotation impossible, le comportement proposé (refus, poste maintenu ouvert) convient-il à Fennec ?
-- **EF-03.4 et choix de l’interface en terminal :** le rafraîchissement automatique impose une interface capable de se mettre à jour pendant qu’elle attend une saisie (par exemple avec la librairie Textual). Avec une interface à base de `input()` et `print()`, EF-03.4 devra être assouplie pour le MVP. Le choix retenu par l’équipe sera documenté.
+- **EF-03.4 et choix de l’interface en terminal :** le rafraîchissement automatique impose une interface capable de se mettre à jour pendant qu’elle attend une saisie (par exemple avec la librairie Textual). Avec une interface à base de `input()` et `print()`, EF-03.4 devra être assouplie pour le MVP. Le choix retenu par l’équipe sera documenté. **Choix retenu pour le MVP :** une interface à base d’`input()` et de `print()`. Le suivi en direct (F-03) étant reporté à l’itération suivante (cahier des charges v0.3), EF-03.4 ne concerne pas le MVP ; le choix sera revu pour F-03 (voir la page [MVP](MVP#ecarts)).
  
