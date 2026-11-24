@@ -17,6 +17,7 @@
 | 0.1 | 18/10/2026 | Première version, rédigée à partir de la première série d’échanges avec le client (voir [annexe A](#annexe-a)). |
 | 0.2 | 02/11/2026 | Intégration de la deuxième série d’échanges (voir [annexe A.2](#annexe-a-2)) : créneaux de 20 minutes ([RM-06](#rm-06)), heure de fin du jeu ([RM-07](#rm-07)), postes duels ([RM-03](#rm-03) réécrite), poste d’attente ([RM-08](#rm-08)), correction d’un score ([EF-04.5](#ef-04-5)), détection d’un planning impossible ([EF-02.7](#ef-02-7)), fonctionnalité optionnelle [F-07](#f-07). Questions ouvertes mises à jour (QO-01, QO-03 et QO-04 résolues ; QO-06 à QO-14 ajoutées). Critères d’acceptation et maquette recalculés sur des créneaux de 20 minutes. Correction de la section [Périmètre](#perimetre) (exclusion des données des jeunes désormais confirmée) et des échéances (date de « Barbe-Grise »). |
 | 0.3 | 12/11/2026 | Mise en cohérence avec la modélisation et le code : MVP redéfini à [F-01](#f-01) et [F-02](#f-02) (sans les postes duels) ; noms d’équipes et de postes uniques ([EF-01.1](#ef-01-1), [EF-01.2](#ef-01-2)) ; score encodable dès le début du créneau ([EF-04.1](#ef-04-1)) ; critère d’acceptation d’[EF-02.6](#ef-02-6) rendu réalisable ; animateurs retirés des acteurs (section 2.2) ; questions [QO-15](#qo-15) et [QO-16](#qo-16) ajoutées ; [F-03](#f-03), [F-04](#f-04) et [F-05](#f-05) réalisées à l’itération 2 (section [3.1](#exigences), [échéances](#livrables-et-planning)). Ce qui est réalisé figure sur la page [Application](Application). |
+| 0.4 | 24/11/2026 | Mise à jour du statut des échéances (section [6.2](#livrables-et-planning)) : F-03 et F-04 codées mais pas encore commitées, GUI pas commencée. |
 
 ### Déclaration d’usage de l’IA
 
@@ -519,8 +520,8 @@ Livrables proposés par l’équipe, à confirmer lors de la validation :
 |---|---|---|
 | 18/10/2026 | Remise du cahier des charges (première échéance du projet). | Réalisée |
 | TP de la semaine 7 | Démonstration du MVP en TUI ([F-01](#f-01) et [F-02](#f-02)). | MVP codé (dépôt GitHub, 03/11/2026) |
-| TP de la semaine 8 | Spécifications PRE/POST, 3 méthodes par étudiant (page [Spécifications](Sp%C3%A9cifications)). | Rédigées le 12/11/2026 |
-| 16/11/2026 | Première démonstration au client : nouvelles fonctionnalités TUI ([F-03](#f-03) à [F-05](#f-05)) et première ébauche de GUI. | Annoncée au client ; fonctionnalités TUI codées, GUI à faire |
+| TP de la semaine 8 | Spécifications PRE/POST, 3 méthodes par étudiant (page [Spécifications](Sp%C3%A9cifications)). | Rédigées le 12/11/2026 dans le wiki ; dans le code, au 24/11/2026, seules celles de Théo sont commitées, les autres attendent le commit de leur auteur |
+| 16/11/2026 | Première démonstration au client : nouvelles fonctionnalités TUI ([F-03](#f-03) à [F-05](#f-05)) et première ébauche de GUI. | Au 24/11/2026 : F-05 sur le dépôt ; F-03 et F-04 codées mais pas encore commitées ; GUI pas commencée ; compte-rendu pas encore dans le wiki |
 | TP de la semaine 11 | Tests unitaires, 3 par étudiant. | Calendrier du cours |
 | Semaine 12 | Deuxième démonstration au client (TUI et GUI fonctionnelles). | Calendrier du cours |
 | Janvier 2027 | Version finale ([F-01](#f-01) à [F-06](#f-06), [F-07](#f-07) si confirmée) et défense. | Calendrier du cours |

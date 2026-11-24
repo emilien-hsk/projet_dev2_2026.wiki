@@ -30,7 +30,7 @@
 - **Heures.** Les heures du jeu sont des `datetime` lus sans date par `datetime.strptime(..., "%H:%M")` : ils sont tous le 1er janvier 1900. Dans les tableaux, « 14h25 » signifie `datetime.strptime("14:25", "%H:%M")`. Le paramètre `maintenant` désigne l’heure à laquelle Fennec consulte ou encode.
 - **Erreurs.** « ErreurJeu : *message* » signifie que la méthode lève `ErreurJeu` avec ce message exact.
 - **Jeu d’exemple.** Plusieurs tableaux utilisent le jeu du choix 2 du menu : « La malédiction du capitaine Barbe-Grise », 7 équipes (Loups, Aigles, Castors, Renards, Faucons, Ours, Lynx), 6 postes (Corde, Boussole, Énigme, Course, Nœuds, Trésor), de 14h00 à 17h30, rotation calculée. Sa rotation complète est donnée sur la page [Application](Application#rotation). Par exemple, Loups fait Corde, Boussole, Énigme, Course, Nœuds, Trésor puis le poste d’attente, et Lynx commence au poste d’attente.
-- **Liens vers le code.** Ils pointent sur la branche `main`. Les numéros de ligne correspondent à la version qui contient les commits des quatre étudiants pour l’itération 2.
+- **Liens vers le code.** Ils pointent sur la branche `main`. Les numéros de ligne correspondent à la version qui contient les commits des quatre étudiants pour l’itération 2. Au 24/11/2026, seules les spécifications de Théo sont sur `main` ; les liens et numéros de ligne des autres seront valides après les commits de William, Jason et Emilien.
 - **Tests.** Ces tableaux serviront de base aux tests unitaires (S11).
 
 ---

@@ -6,6 +6,7 @@
 - **Base :** [cahier des charges](Jeu-Scout) et [modélisation](Mod%C3%A9lisation). Les identifiants cités (F-xx, EF-xx.y, RM-xx, ENF-xx, QO-xx) renvoient au cahier des charges. Les spécifications des méthodes sont sur la page [Spécifications](Sp%C3%A9cifications).
 - **Code :** dépôt [emilien-hsk/projet_dev2_2026](https://github.com/emilien-hsk/projet_dev2_2026), fichiers `domaine.py` et `tui.py`.
 - **Version décrite :** itération 2, qui couvre [F-01](Jeu-Scout#f-01) à [F-05](Jeu-Scout#f-05), sans les postes duels.
+- **État du dépôt au 24/11/2026 :** seuls F-01, F-02 et F-05 sont sur `main`. F-03 (suivi, William) et F-04 (scores, Jason), ainsi que les spécifications PRE/POST d’Emilien, Jason et William dans le code, sont prêtes mais pas encore commitées : chacun les commite depuis son propre compte. Cette page décrit la version qui les contient.
 
 ### Déclaration d’usage de l’IA
 
@@ -321,6 +322,7 @@ Le diagramme de classes de la [Modélisation](Mod%C3%A9lisation#3-diagramme-de-c
 - Le dépôt ne contient pas encore de tests automatisés ; les cas des [Spécifications](Sp%C3%A9cifications) serviront de base.
 
 **Suite.** D’après les modalités du cours et le cahier des charges (sections 3.1 et 6.2) :
-- ébauche de l’interface graphique (démonstration du 16/11/2026) ;
+- commits de F-03, F-04 et des spécifications restantes (voir l’état du dépôt en tête de page) ;
 - tests unitaires (semaine 11) ;
+- interface graphique : pas encore commencée ; elle doit être fonctionnelle à la deuxième démonstration (semaine 12) ;
 - puis F-06, les postes duels et la sauvegarde.

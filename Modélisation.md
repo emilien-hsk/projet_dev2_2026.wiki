@@ -3,7 +3,7 @@
 
 - **Auteurs :** HENSKENS Emilien, NANWOUNG KEUZOH Jason, TALA TAWEMBE William, VANROY Théo
 - **Base :** [cahier des charges](Jeu-Scout). Chaque élément de cette page renvoie aux identifiants du cahier des charges (F-xx, EF-xx.y, RM-xx, D-xx, QO-xx).
-- **Code :** la partie réalisée du modèle (F-01 à F-05) correspond exactement au fichier `domaine.py` du [dépôt](https://github.com/emilien-hsk/projet_dev2_2026). Voir aussi les pages [Application](Application) et [Spécifications](Sp%C3%A9cifications).
+- **Code :** la partie réalisée du modèle (F-01 à F-05) correspond exactement au fichier `domaine.py` du [dépôt](https://github.com/emilien-hsk/projet_dev2_2026) dans sa version de l’itération 2 ; au 24/11/2026, F-03 et F-04 ne sont pas encore commitées sur `main`. Voir aussi les pages [Application](Application) et [Spécifications](Sp%C3%A9cifications).
 - **Outil :** diagrammes au format Mermaid, rendus directement par GitHub.
 - **Périmètre :** cette page modélise le domaine. Partout, les éléments déjà réalisés sont distingués de ceux prévus aux itérations suivantes. L’interface (`tui.py`, puis l’interface graphique) et la persistance ne sont pas modélisées.
 
