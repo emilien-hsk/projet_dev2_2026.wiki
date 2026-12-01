@@ -37,7 +37,7 @@
 | Version | Date | Contenu |
 |---|---|---|
 | MVP | Code du 03/11/2026, démonstration au TP de la semaine 7 | F-01 Préparer un grand jeu ; F-02 Établir la rotation, sans les postes duels : planning par équipe et par poste, export dans `planning.txt`. |
-| Itération 2 | 12/11/2026, démonstration au client le 16/11/2026 | F-05 Classement ; F-03 Suivi du jeu ; F-04 Encodage et correction des scores ; heure de fin proposée par défaut à 17h30 (EF-01.8) ; spécifications PRE/POST dans le code. |
+| Itération 2 | 12/11/2026 (F-05) et 24/11/2026 (F-03, F-04) ; pas de démonstration en semaine 9 | F-05 Classement ; F-03 Suivi du jeu ; F-04 Encodage et correction des scores ; heure de fin proposée par défaut à 17h30 (EF-01.8) ; spécifications PRE/POST dans le code. |
 | Itération 3 (en cours) | Depuis le 01/12/2026 | Interface graphique Tkinter (`gui.py`), première version, puis corrections et enregistrement du planning ([PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6)) ; tests unitaires (page [Validation](Validation)) ; README du dépôt. |
 
 Les comptes-rendus des démonstrations sont sur la page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos).
@@ -345,5 +345,5 @@ Le diagramme de classes de la [Modélisation](Mod%C3%A9lisation#3-diagramme-de-c
 **Suite.** D’après les modalités du cours et le cahier des charges (sections 3.1 et 6.2) :
 - tests unitaires d’Emilien et de Jason (semaine 11) ;
 - préparation de la deuxième démonstration (semaine 12), avec l’interface en terminal et l’interface graphique ;
-- comptes-rendus des démonstrations à compléter (page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos)) ;
+- compte-rendu de la démonstration de la semaine 12 (page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos)) ;
 - puis F-06, les postes duels et la sauvegarde.

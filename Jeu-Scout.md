@@ -19,6 +19,7 @@
 | 0.3 | 12/11/2026 | Mise en cohérence avec la modélisation et le code : MVP redéfini à [F-01](#f-01) et [F-02](#f-02) (sans les postes duels) ; noms d’équipes et de postes uniques ([EF-01.1](#ef-01-1), [EF-01.2](#ef-01-2)) ; score encodable dès le début du créneau ([EF-04.1](#ef-04-1)) ; critère d’acceptation d’[EF-02.6](#ef-02-6) rendu réalisable ; animateurs retirés des acteurs (section 2.2) ; questions [QO-15](#qo-15) et [QO-16](#qo-16) ajoutées ; [F-03](#f-03), [F-04](#f-04) et [F-05](#f-05) réalisées à l’itération 2 (section [3.1](#exigences), [échéances](#livrables-et-planning)). Ce qui est réalisé figure sur la page [Application](Application). |
 | 0.4 | 24/11/2026 | Mise à jour du statut des échéances (section [6.2](#livrables-et-planning)) : F-03 et F-04 codées mais pas encore commitées, GUI pas commencée. |
 | 0.5 | 01/12/2026 | Mise à jour du statut des échéances (section [6.2](#livrables-et-planning)) : MVP et démonstration du 16/11 réalisés, spécifications toutes dans le code, tests unitaires en cours, première version de la GUI. |
+| 0.6 | 01/12/2026 | Correction du statut des démonstrations (sections [3.1](#exigences) et [6.2](#livrables-et-planning)) : démonstration du MVP le mardi 03/11/2026 ; la démonstration intermédiaire prévue le 16/11/2026 n’a pas eu lieu, F-03 à F-05 et la GUI seront présentées en semaine 12 (page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos)). |
 
 ### Déclaration d’usage de l’IA
 
@@ -199,7 +200,7 @@ Ce premier produit permet à Fennec de préparer un jeu et d’obtenir une rotat
 
 Dans le MVP, la rotation ([F-02](#f-02)) gère les postes simples et le poste d’attente ; les postes duels ([EF-01.7](#ef-01-7), [EF-02.4](#ef-02-4)) sont ajoutés à l’itération suivante, car ils compliquent sensiblement l’algorithme de rotation et dépendent d’une question encore ouverte ([QO-09](#qo-09)). En attendant, un duel peut être encodé comme poste simple.
 
-Le suivi en direct ([F-03](#f-03)), l’encodage et la correction des scores ([F-04](#f-04)) et le classement ([F-05](#f-05)) ne font pas partie du MVP : ils sont réalisés à l’itération 2, démontrée au client le 16/11/2026, et répondent aux objectifs [O-02](#o-02) et [O-04](#o-04). [F-06](#f-06), dont le recalcul du planning est la partie la plus complexe, vient également à l’itération suivante ; en attendant, Fennec gère manuellement les imprévus. Ce découpage permet une démonstration rapide à Fennec pour vérifier que la rotation répond à son besoin.
+Le suivi en direct ([F-03](#f-03)), l’encodage et la correction des scores ([F-04](#f-04)) et le classement ([F-05](#f-05)) ne font pas partie du MVP : ils sont réalisés à l’itération 2, présentée au client à la démonstration de la semaine 12, et répondent aux objectifs [O-02](#o-02) et [O-04](#o-04). [F-06](#f-06), dont le recalcul du planning est la partie la plus complexe, vient également à l’itération suivante ; en attendant, Fennec gère manuellement les imprévus. Ce découpage permet une démonstration rapide à Fennec pour vérifier que la rotation répond à son besoin.
 
 Ce que fait l’application, le statut de chaque exigence et ses limites connues figurent sur la page [Application](Application).
 
@@ -520,9 +521,9 @@ Livrables proposés par l’équipe, à confirmer lors de la validation :
 | Date | Échéance | Statut |
 |---|---|---|
 | 18/10/2026 | Remise du cahier des charges (première échéance du projet). | Réalisée |
-| TP de la semaine 7 | Démonstration du MVP en TUI ([F-01](#f-01) et [F-02](#f-02)). | Réalisée (MVP codé le 03/11/2026) ; compte-rendu en cours sur la page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos) |
+| TP de la semaine 7 | Démonstration du MVP en TUI ([F-01](#f-01) et [F-02](#f-02)). | Réalisée le mardi 03/11/2026 ; compte-rendu sur la page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos) |
 | TP de la semaine 8 | Spécifications PRE/POST, 3 méthodes par étudiant (page [Spécifications](Sp%C3%A9cifications)). | Réalisée : rédigées le 12/11/2026 dans le wiki ; les 12 sont dans le code depuis le 01/12/2026 |
-| 16/11/2026 | Première démonstration au client : nouvelles fonctionnalités TUI ([F-03](#f-03) à [F-05](#f-05)) et première ébauche de GUI. | Réalisée sans GUI ; compte-rendu à rédiger. Première version de la GUI sur le dépôt le 01/12/2026 |
+| 16/11/2026 | Première démonstration au client : nouvelles fonctionnalités TUI ([F-03](#f-03) à [F-05](#f-05)) et première ébauche de GUI. | Non réalisée (voir la page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos)) ; [F-03](#f-03) à [F-05](#f-05) et l’interface graphique seront présentées en semaine 12 |
 | TP de la semaine 11 | Tests unitaires, 3 par étudiant. | En cours au 01/12/2026 : tests de William et de Théo sur le dépôt, ceux d’Emilien et de Jason à faire (page [Validation](Validation)) |
 | Semaine 12 | Deuxième démonstration au client (TUI et GUI fonctionnelles). | À venir ; GUI à corriger et à compléter (page [Application](Application#suite)) |
 | Janvier 2027 | Version finale ([F-01](#f-01) à [F-06](#f-06), [F-07](#f-07) si confirmée) et défense. | Calendrier du cours |
