@@ -4,9 +4,9 @@
 
 - **Auteurs :** HENSKENS Emilien, NANWOUNG KEUZOH Jason, TALA TAWEMBE William, VANROY Théo
 - **Base :** [cahier des charges](Jeu-Scout) et [modélisation](Mod%C3%A9lisation). Les identifiants cités (F-xx, EF-xx.y, RM-xx, ENF-xx, QO-xx) renvoient au cahier des charges. Les spécifications des méthodes sont sur la page [Spécifications](Sp%C3%A9cifications).
-- **Code :** dépôt [emilien-hsk/projet_dev2_2026](https://github.com/emilien-hsk/projet_dev2_2026), fichiers `domaine.py` et `tui.py`.
-- **Version décrite :** itération 2, qui couvre [F-01](Jeu-Scout#f-01) à [F-05](Jeu-Scout#f-05), sans les postes duels.
-- **État du dépôt au 24/11/2026 :** seuls F-01, F-02 et F-05 sont sur `main`. F-03 (suivi, William) et F-04 (scores, Jason), ainsi que les spécifications PRE/POST d’Emilien, Jason et William dans le code, sont prêtes mais pas encore commitées : chacun les commite depuis son propre compte. Cette page décrit la version qui les contient.
+- **Code :** dépôt [emilien-hsk/projet_dev2_2026](https://github.com/emilien-hsk/projet_dev2_2026), fichiers `domaine.py`, `tui.py` et `gui.py`, et tests `test_*.py`.
+- **Version décrite :** itération 2, qui couvre [F-01](Jeu-Scout#f-01) à [F-05](Jeu-Scout#f-05), sans les postes duels, et première version de l’interface graphique (itération 3, en cours).
+- **État du dépôt au 01/12/2026 :** F-01 à F-05 et les 12 spécifications PRE/POST sont sur `main`, avec les tests unitaires de William et de Théo (page [Validation](Validation)) et une première version de l’interface graphique (`gui.py`).
 
 ### Déclaration d’usage de l’IA
 
@@ -38,6 +38,9 @@
 |---|---|---|
 | MVP | Code du 03/11/2026, démonstration au TP de la semaine 7 | F-01 Préparer un grand jeu ; F-02 Établir la rotation, sans les postes duels : planning par équipe et par poste, export dans `planning.txt`. |
 | Itération 2 | 12/11/2026, démonstration au client le 16/11/2026 | F-05 Classement ; F-03 Suivi du jeu ; F-04 Encodage et correction des scores ; heure de fin proposée par défaut à 17h30 (EF-01.8) ; spécifications PRE/POST dans le code. |
+| Itération 3 (en cours) | Depuis le 01/12/2026 | Interface graphique Tkinter (`gui.py`), première version ; tests unitaires (page [Validation](Validation)) ; README du dépôt. |
+
+Les comptes-rendus des démonstrations sont sur la page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos).
 
 Dans le dépôt, chaque étudiant commite lui-même sa partie de l’itération 2 (voir l’historique des commits).
 
@@ -57,7 +60,7 @@ Dans le dépôt, chaque étudiant commite lui-même sa partie de l’itération 
 | F-06 Gérer un imprévu | Non | Itération suivante. |
 | F-07 Masquer le classement en fin de jeu | Non | Optionnelle, sous réserve de QO-11. |
 
-L’application fonctionne dans un terminal (interface textuelle, contrainte C-07). Elle donne à Fennec :
+L’application fonctionne dans un terminal (interface textuelle) et, depuis le 01/12/2026, dans une première version d’interface graphique ; les deux s’appuient sur la même logique métier (contrainte C-07). Elle donne à Fennec :
 - une rotation sans collision calculée automatiquement (O-01) ;
 - une fiche par poste pour les animateurs ;
 - la position de chaque équipe à tout moment (O-04) ;
@@ -69,13 +72,16 @@ L’application fonctionne dans un terminal (interface textuelle, contrainte C-0
 
 ## 3. Lancer et utiliser l’application
 
-**Prérequis.** Python 3, sans bibliothèque externe : seuls les modules standard `datetime` et `enum` sont utilisés. Aucune connexion Internet n’est nécessaire (ENF-01).
+**Prérequis.** Python 3, sans bibliothèque externe : seuls des modules standard sont utilisés (`datetime` et `enum`, plus `tkinter` pour l’interface graphique et `unittest` pour les tests). Aucune connexion Internet n’est nécessaire (ENF-01).
 
 ```
 git clone https://github.com/emilien-hsk/projet_dev2_2026.git
 cd projet_dev2_2026
-python tui.py
+python tui.py        # interface en terminal
+python gui.py        # interface graphique
 ```
+
+La suite de cette section décrit l’interface en terminal ; l’interface graphique est décrite à la [fin de la section](#gui).
 
 **Menu principal.**
 
@@ -156,6 +162,18 @@ Choix 6 :
    ...
 ```
 
+<a id="gui"></a>
+
+**Interface graphique (première version, 01/12/2026).** `python gui.py` ouvre une fenêtre en trois zones, au-dessus d’une zone de texte où s’affichent les plannings, le classement et le suivi.
+
+| Zone | Ce qu’elle permet |
+|---|---|
+| 1. Préparer le jeu | Saisir le nom, l’heure de début et l’heure de fin (vide = 17h30), puis cliquer sur « Créer le jeu ». Ajouter les équipes et les postes un par un, ou cliquer sur « Charger l’exemple ». Cliquer ensuite sur « Calculer la rotation ». |
+| 2. Voir | Boutons « Planning équipes », « Planning postes », « Classement » et « Suivi ». Le champ « Heure » (vide = l’heure de l’ordinateur) sert au suivi et à l’encodage des scores. |
+| 3. Encoder ou corriger un score | « Encoder les scores » ouvre le créneau de l’heure choisie ; ◀ et ▶ passent au créneau précédent ou suivant. Chaque équipe du créneau (hors poste d’attente) a une case pour son score : taper le score puis cliquer sur OK ou appuyer sur Entrée. Un score déjà encodé est affiché dans sa case et peut être corrigé de la même façon. |
+
+Sous les zones, un message confirme l’action en vert, ou explique l’erreur en rouge (« Oups, … »). Les heures et les scores suivent les mêmes règles que dans l’interface en terminal. L’enregistrement de `planning.txt` n’existe pas encore dans l’interface graphique (voir les [limites connues](#suite)).
+
 ---
 
 <a id="code"></a>
@@ -165,9 +183,11 @@ Choix 6 :
 | Fichier | Rôle |
 |---|---|
 | `domaine.py` | Logique métier : classes du domaine, calcul de la rotation, suivi, scores et classement. Ne fait ni `print` ni `input` : en cas de problème, il lève une `ErreurJeu` dont le message est destiné à Fennec. |
-| `tui.py` | Interface textuelle : menu, saisies et affichages. C’est le seul fichier qui dialogue avec l’utilisateur ; il intercepte les `ErreurJeu` et affiche leur message. |
+| `tui.py` | Interface textuelle : menu, saisies et affichages. Elle intercepte les `ErreurJeu` et affiche leur message. |
+| `gui.py` | Interface graphique (Tkinter), première version. Elle appelle `domaine.py` et réutilise les fonctions d’affichage de `tui.py` (`lignes_par_equipe`, `lignes_par_poste`, `lignes_classement`, `lignes_suivi`) ainsi que le jeu d’exemple. Elle intercepte aussi les `ErreurJeu` et affiche leur message. |
+| `test_suivi.py`, `test_preparation.py`, `test_classement.py` | Tests unitaires (voir la page [Validation](Validation)). |
 
-Cette séparation suit la contrainte C-07 : la future interface graphique pourra s’appuyer sur `domaine.py` sans le modifier. Le diagramme des classes se trouve dans la [Modélisation, section 3.1](Mod%C3%A9lisation#31-classes-du-code-actuel).
+Cette séparation suit la contrainte C-07 : l’interface graphique s’appuie sur `domaine.py` sans le modifier. Le diagramme des classes se trouve dans la [Modélisation, section 3.1](Mod%C3%A9lisation#31-classes-du-code-actuel).
 
 | Méthode | Rôle | Exigences |
 |---|---|---|
@@ -259,7 +279,7 @@ Cette séparation suit la contrainte C-07 : la future interface graphique pourra
 | [EF-03.1](Jeu-Scout#ef-03-1) | Réalisée | Choix 7 : « maintenant » donne le poste actuel de chaque équipe. Exemple à 14h25 : Loups est à Boussole (créneau 14h20-14h40). |
 | [EF-03.2](Jeu-Scout#ef-03-2) | Réalisée | « ensuite » donne le poste suivant et son heure, ou « plus rien » au dernier créneau. |
 | [EF-03.3](Jeu-Scout#ef-03-3) | Réalisée | Chaque épreuve est marquée « jouée », « en cours » ou « à venir ». L’état « score en attente » proposé dans QO-08 n’existe pas encore. |
-| [EF-03.4](Jeu-Scout#ef-03-4) | Non réalisée | Pas de rafraîchissement automatique : l’interface `input()`/`print()` ne peut pas se mettre à jour pendant qu’elle attend une saisie. La situation est recalculée à chaque choix 7. Prévu avec l’interface graphique. |
+| [EF-03.4](Jeu-Scout#ef-03-4) | Non réalisée | Pas de rafraîchissement automatique : l’interface `input()`/`print()` ne peut pas se mettre à jour pendant qu’elle attend une saisie. La situation est recalculée à chaque choix 7. La première version de l’interface graphique ne se rafraîchit pas encore non plus : la situation est recalculée à chaque clic sur « Suivi ». |
 | [EF-03.5](Jeu-Scout#ef-03-5) | Réalisée | Une équipe au poste d’attente est affichée « maintenant Attente (QG) ». |
 
 ### F-04 : Encoder et corriger le score d’une équipe
@@ -303,7 +323,7 @@ Toutes les exigences de F-06 et F-07 sont *hors MVP*.
 
 Le diagramme de classes de la [Modélisation](Mod%C3%A9lisation#3-diagramme-de-classes) est aligné sur ce code : la section 3.1 décrit exactement `domaine.py`, la section 3.2 ce qu’il faudra ajouter pour F-06 et les postes duels. Les diagrammes de séquence SD-F01 à SD-F04 décrivent le déroulement réel du code. Comme prévu par la modélisation, le domaine ne fait ni `print` ni `input` et signale les erreurs par une seule exception, `ErreurJeu`.
 
-**Choix d’interface.** L’application utilise `input()` et `print()`. Ce choix suffit pour F-01 à F-05, mais il empêche le rafraîchissement automatique du suivi (EF-03.4) : celui-ci viendra avec l’interface graphique.
+**Choix d’interface.** L’interface textuelle utilise `input()` et `print()`. Ce choix suffit pour F-01 à F-05, mais il empêche le rafraîchissement automatique du suivi (EF-03.4). L’interface graphique peut le permettre, mais ce n’est pas encore codé.
 
 ---
 
@@ -319,10 +339,15 @@ Le diagramme de classes de la [Modélisation](Mod%C3%A9lisation#3-diagramme-de-c
 - Rien n’est sauvegardé : fermer le programme fait perdre le jeu et ses scores (ENF-04).
 - `planning.txt` est écrasé à chaque enregistrement et créé dans le dossier depuis lequel le programme est lancé.
 - Si la rotation est impossible après la saisie d’un jeu (choix 1), il faut ressaisir tout le jeu.
-- Le dépôt ne contient pas encore de tests automatisés ; les cas des [Spécifications](Sp%C3%A9cifications) serviront de base.
+- Les tests unitaires couvrent 78 % de `domaine.py` ; les scores (F-04) et les cas d’erreur de la rotation ne sont pas encore testés (voir la page [Validation](Validation)).
+- Interface graphique, première version :
+  - un nouveau clic sur « Calculer la rotation » recalcule la rotation et efface tous les scores déjà encodés, sans demander de confirmation ;
+  - une équipe ou un poste peut encore être ajouté après le calcul de la rotation : le jeu devient incohérent et « Encoder les scores » échoue ;
+  - la zone des scores n’est pas vidée quand on crée un autre jeu ;
+  - l’enregistrement de `planning.txt` n’existe pas encore.
 
 **Suite.** D’après les modalités du cours et le cahier des charges (sections 3.1 et 6.2) :
-- commits de F-03, F-04 et des spécifications restantes (voir l’état du dépôt en tête de page) ;
-- tests unitaires (semaine 11) ;
-- interface graphique : pas encore commencée ; elle doit être fonctionnelle à la deuxième démonstration (semaine 12) ;
+- tests unitaires d’Emilien et de Jason (semaine 11) ;
+- corrections de l’interface graphique et enregistrement du planning, pour qu’elle soit fonctionnelle à la deuxième démonstration (semaine 12) ;
+- comptes-rendus des démonstrations à compléter (page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos)) ;
 - puis F-06, les postes duels et la sauvegarde.

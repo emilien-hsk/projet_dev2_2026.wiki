@@ -30,8 +30,8 @@
 - **Heures.** Les heures du jeu sont des `datetime` lus sans date par `datetime.strptime(..., "%H:%M")` : ils sont tous le 1er janvier 1900. Dans les tableaux, « 14h25 » signifie `datetime.strptime("14:25", "%H:%M")`. Le paramètre `maintenant` désigne l’heure à laquelle Fennec consulte ou encode.
 - **Erreurs.** « ErreurJeu : *message* » signifie que la méthode lève `ErreurJeu` avec ce message exact.
 - **Jeu d’exemple.** Plusieurs tableaux utilisent le jeu du choix 2 du menu : « La malédiction du capitaine Barbe-Grise », 7 équipes (Loups, Aigles, Castors, Renards, Faucons, Ours, Lynx), 6 postes (Corde, Boussole, Énigme, Course, Nœuds, Trésor), de 14h00 à 17h30, rotation calculée. Sa rotation complète est donnée sur la page [Application](Application#rotation). Par exemple, Loups fait Corde, Boussole, Énigme, Course, Nœuds, Trésor puis le poste d’attente, et Lynx commence au poste d’attente.
-- **Liens vers le code.** Ils pointent sur la branche `main`. Les numéros de ligne correspondent à la version qui contient les commits des quatre étudiants pour l’itération 2. Au 24/11/2026, seules les spécifications de Théo sont sur `main` ; les liens et numéros de ligne des autres seront valides après les commits de William, Jason et Emilien.
-- **Tests.** Ces tableaux serviront de base aux tests unitaires (S11).
+- **Liens vers le code.** Depuis le 01/12/2026, les 12 spécifications sont dans les docstrings du code sur `main`. Les liens sont des liens permanents vers le commit [`63cf89d`](https://github.com/emilien-hsk/projet_dev2_2026/commit/63cf89da0140ce7b0692c0c1ebed863b6fad090e) du 01/12/2026 : leurs numéros de ligne restent justes même quand le code change ensuite. Pour la version la plus récente d’une méthode, ouvrir le même fichier sur `main`.
+- **Tests.** Chaque ligne d’un tableau devient un test unitaire : `test_suivi.py` (William), `test_preparation.py` et `test_classement.py` (Théo). L’état des tests de chacun et la couverture de code sont sur la page [Validation](Validation).
 
 ---
 
@@ -41,7 +41,7 @@
 
 **Signature :** `def calculer_rotation(self)` → `None` (modifie le jeu).
 
-**Code :** [`domaine.py`, lignes 213 à 268](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L213-L268)
+**Code :** [`domaine.py`, lignes 206 à 261](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L206-L261)
 
 **Spécification**
 
@@ -89,7 +89,7 @@ Dans tous les cas valides (1 à 5, ainsi que 12 / 11 et 1 / 1), aucun couple (po
 
 **Signature :** `def equipe_au_poste(self, poste, creneau)` → `Equipe` ou `None`. Types : `poste` : `Poste`, `creneau` : `Creneau`.
 
-**Code :** [`domaine.py`, lignes 276 à 291](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L276-L291)
+**Code :** [`domaine.py`, lignes 269 à 284](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L269-L284)
 
 **Spécification**
 
@@ -120,7 +120,7 @@ RAISES : rien.
 
 **Signature :** `def lignes_par_poste(jeu)` → `list` de `str`. Type : `jeu` : `GrandJeu`.
 
-**Code :** [`tui.py`, lignes 109 à 134](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/tui.py#L109-L134)
+**Code :** [`tui.py`, lignes 107 à 132](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/tui.py#L107-L132)
 
 **Spécification**
 
@@ -153,7 +153,7 @@ RAISES : rien.
 
 **Signature :** `def encoder_score(self, valeur)` → `None` (modifie le passage). Type attendu : `valeur` : `int`.
 
-**Code :** [`domaine.py`, lignes 90 à 105](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L90-L105)
+**Code :** [`domaine.py`, lignes 88 à 100](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L88-L100)
 
 **Spécification**
 
@@ -187,7 +187,7 @@ RAISES : ErreurJeu si valeur n'est pas un entier de 0 à 10 (contrôlé en premi
 
 **Signature :** `def corriger_score(self, valeur)` → `None` (modifie le passage). Type attendu : `valeur` : `int`.
 
-**Code :** [`domaine.py`, lignes 107 à 121](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L107-L121)
+**Code :** [`domaine.py`, lignes 102 à 114](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L102-L114)
 
 **Spécification**
 
@@ -217,7 +217,7 @@ RAISES : ErreurJeu si valeur n'est pas un entier de 0 à 10 (contrôlé en premi
 
 **Signature :** `def passages_a_noter(self, maintenant)` → `list` de `Passage`. Type : `maintenant` : `datetime`.
 
-**Code :** [`domaine.py`, lignes 341 à 353](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L341-L353)
+**Code :** [`domaine.py`, lignes 333 à 342](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L333-L342)
 
 **Spécification**
 
@@ -250,7 +250,7 @@ RAISES : rien.
 
 **Signature :** `def etat(self, maintenant)` → `EtatPassage` (`A_VENIR`, `EN_COURS` ou `JOUE`). Type : `maintenant` : `datetime`.
 
-**Code :** [`domaine.py`, lignes 62 à 77](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L62-L77)
+**Code :** [`domaine.py`, lignes 60 à 75](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L60-L75)
 
 **Spécification**
 
@@ -280,7 +280,7 @@ RAISES : rien.
 
 **Signature :** `def passage_actuel(self, equipe, maintenant)` → `Passage` ou `None`. Types : `equipe` : `Equipe`, `maintenant` : `datetime`.
 
-**Code :** [`domaine.py`, lignes 300 à 315](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L300-L315)
+**Code :** [`domaine.py`, lignes 293 à 308](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L293-L308)
 
 **Spécification**
 
@@ -312,7 +312,7 @@ RAISES : rien.
 
 **Signature :** `def passage_suivant(self, equipe, maintenant)` → `Passage` ou `None`. Types : `equipe` : `Equipe`, `maintenant` : `datetime`.
 
-**Code :** [`domaine.py`, lignes 317 à 332](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L317-L332)
+**Code :** [`domaine.py`, lignes 310 à 325](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L310-L325)
 
 **Spécification**
 
@@ -347,7 +347,7 @@ RAISES : rien.
 
 **Signature :** `def verifier_nom(self, nom, deja_la)` → `str`. Types : `nom` : `str`, `deja_la` : `list` d’`Equipe` ou de `Poste`.
 
-**Code :** [`domaine.py`, lignes 193 à 211](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L193-L211)
+**Code :** [`domaine.py`, lignes 186 à 204](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L186-L204)
 
 **Spécification**
 
@@ -381,7 +381,7 @@ Dans tous les cas, `deja_la` garde ses éléments : la méthode ne fait que vér
 
 **Signature :** `def demander_heure(question, defaut=None)` → `datetime`. Types : `question` : `str`, `defaut` : `datetime` ou `None`.
 
-**Code :** [`tui.py`, lignes 19 à 41](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/tui.py#L19-L41)
+**Code :** [`tui.py`, lignes 17 à 39](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/tui.py#L17-L39)
 
 **Spécification**
 
@@ -415,7 +415,7 @@ RAISES : rien (une réponse incomprise est redemandée).
 
 **Signature :** `def lignes(self)` → `list` de `LigneClassement` (attributs `rang`, `equipe`, `total`).
 
-**Code :** [`domaine.py`, lignes 137 à 169](https://github.com/emilien-hsk/projet_dev2_2026/blob/main/domaine.py#L137-L169)
+**Code :** [`domaine.py`, lignes 130 à 162](https://github.com/emilien-hsk/projet_dev2_2026/blob/63cf89da0140ce7b0692c0c1ebed863b6fad090e/domaine.py#L130-L162)
 
 **Spécification**
 
