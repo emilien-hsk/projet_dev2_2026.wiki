@@ -4,7 +4,7 @@
 
 - **Consigne :** tests unitaires, 3 méthodes non triviales par étudiant (TP de la semaine 11), et bilan de la validation, notamment la couverture de code (modalités du projet).
 - **Base :** chaque test reprend une ligne d’un tableau de la page [Spécifications](Sp%C3%A9cifications). Le numéro du cas est indiqué en commentaire dans le test.
-- **État décrit :** dépôt au 01/12/2026, commit [`63cf89d`](https://github.com/emilien-hsk/projet_dev2_2026/commit/63cf89da0140ce7b0692c0c1ebed863b6fad090e).
+- **État décrit :** dépôt au 01/12/2026, commit [`63cf89d`](https://github.com/emilien-hsk/projet_dev2_2026/commit/63cf89da0140ce7b0692c0c1ebed863b6fad090e), plus les 8 tests ajoutés avec les corrections de l’interface graphique ([PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), en attente de relecture).
 
 ---
 
@@ -27,7 +27,7 @@ Depuis le dossier du dépôt, sans rien installer (module standard `unittest`) :
 python -m unittest -v
 ```
 
-La commande trouve tous les fichiers `test_*.py`. Au 01/12/2026 : **36 tests, tous réussis**.
+La commande trouve tous les fichiers `test_*.py`. Au 01/12/2026 : **36 tests sur `main`, 44 avec la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), tous réussis**.
 
 Pour un seul fichier : `python -m unittest test_classement`.
 
@@ -52,6 +52,15 @@ Pour un seul fichier : `python -m unittest test_classement`.
 | `tui.demander_heure` | 10 | Les 10 cas du tableau. Les réponses au clavier sont simulées avec `unittest.mock.patch("builtins.input")` ; `print` est simulé pour compter les messages d’aide et vérifier leur texte. |
 | `Classement.lignes` | 7 | Les 6 cas du tableau (dont les ex aequo et les scores non encodés), plus un test qui vérifie que les listes d’équipes et de passages ne sont pas modifiées. |
 
+**Tests ajoutés avec les corrections de l’interface graphique ([PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), Théo).** Ils ne reprennent pas un tableau de spécifications : ils vérifient les règles ajoutées pour corriger les bugs de l’interface graphique.
+
+| Classe | Fichier | Tests | Ce qui est vérifié |
+|---|---|---|---|
+| `TestAjoutApresRotation` | `test_preparation.py` | 5 | Ajouter une équipe ou un poste après la rotation l’efface, et la rotation recalculée inclut l’ajout ; après un score, l’ajout est refusé et rien ne change ; un nom refusé laisse la rotation intacte. |
+| `TestEcrirePlanning` | `test_planning.py` | 3 | Contenu exact du fichier (nom du jeu, planning par équipe, planning par poste), remplacement d’un fichier existant, erreur si le dossier n’existe pas. |
+
+L’interface graphique elle-même a été vérifiée à part, en appelant ses fonctions de rappel sans ouvrir la fenêtre (confirmation avant recalcul, ajout refusé après un score, zone des scores vidée, enregistrement). Ce script n’est pas dans le dépôt, car `gui.py` crée sa fenêtre dès l’import (voir la [couverture](#couverture)).
+
 **Les tests détectent-ils vraiment les erreurs ?** Pour le vérifier, nous avons introduit volontairement une erreur dans une copie du code, puis relancé les tests. Ils échouent dans chaque cas, sauf le dernier :
 
 | Erreur introduite | Résultat |
@@ -69,7 +78,7 @@ Pour un seul fichier : `python -m unittest test_classement`.
 
 ## 3. Couverture de code
 
-**Mesure du 01/12/2026**, avec [coverage.py](https://coverage.readthedocs.io/) 7.18.0 et Python 3.12, sur les 36 tests :
+**Mesure du 01/12/2026**, avec [coverage.py](https://coverage.readthedocs.io/) 7.18.0 et Python 3.12, sur les 36 tests de `main` (pas encore re-mesurée avec les tests de la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6)) :
 
 ```
 coverage run --source=. --omit="test_*" -m unittest

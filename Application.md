@@ -6,7 +6,7 @@
 - **Base :** [cahier des charges](Jeu-Scout) et [modélisation](Mod%C3%A9lisation). Les identifiants cités (F-xx, EF-xx.y, RM-xx, ENF-xx, QO-xx) renvoient au cahier des charges. Les spécifications des méthodes sont sur la page [Spécifications](Sp%C3%A9cifications).
 - **Code :** dépôt [emilien-hsk/projet_dev2_2026](https://github.com/emilien-hsk/projet_dev2_2026), fichiers `domaine.py`, `tui.py` et `gui.py`, et tests `test_*.py`.
 - **Version décrite :** itération 2, qui couvre [F-01](Jeu-Scout#f-01) à [F-05](Jeu-Scout#f-05), sans les postes duels, et première version de l’interface graphique (itération 3, en cours).
-- **État du dépôt au 01/12/2026 :** F-01 à F-05 et les 12 spécifications PRE/POST sont sur `main`, avec les tests unitaires de William et de Théo (page [Validation](Validation)) et une première version de l’interface graphique (`gui.py`).
+- **État du dépôt au 01/12/2026 :** F-01 à F-05 et les 12 spécifications PRE/POST sont sur `main`, avec les tests unitaires de William et de Théo (page [Validation](Validation)) et une première version de l’interface graphique (`gui.py`). Les corrections de l’interface graphique et l’enregistrement du planning sont proposés dans la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), en attente de relecture.
 
 ### Déclaration d’usage de l’IA
 
@@ -38,7 +38,7 @@
 |---|---|---|
 | MVP | Code du 03/11/2026, démonstration au TP de la semaine 7 | F-01 Préparer un grand jeu ; F-02 Établir la rotation, sans les postes duels : planning par équipe et par poste, export dans `planning.txt`. |
 | Itération 2 | 12/11/2026, démonstration au client le 16/11/2026 | F-05 Classement ; F-03 Suivi du jeu ; F-04 Encodage et correction des scores ; heure de fin proposée par défaut à 17h30 (EF-01.8) ; spécifications PRE/POST dans le code. |
-| Itération 3 (en cours) | Depuis le 01/12/2026 | Interface graphique Tkinter (`gui.py`), première version ; tests unitaires (page [Validation](Validation)) ; README du dépôt. |
+| Itération 3 (en cours) | Depuis le 01/12/2026 | Interface graphique Tkinter (`gui.py`), première version, puis corrections et enregistrement du planning ([PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6)) ; tests unitaires (page [Validation](Validation)) ; README du dépôt. |
 
 Les comptes-rendus des démonstrations sont sur la page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos).
 
@@ -168,11 +168,11 @@ Choix 6 :
 
 | Zone | Ce qu’elle permet |
 |---|---|
-| 1. Préparer le jeu | Saisir le nom, l’heure de début et l’heure de fin (vide = 17h30), puis cliquer sur « Créer le jeu ». Ajouter les équipes et les postes un par un, ou cliquer sur « Charger l’exemple ». Cliquer ensuite sur « Calculer la rotation ». |
-| 2. Voir | Boutons « Planning équipes », « Planning postes », « Classement » et « Suivi ». Le champ « Heure » (vide = l’heure de l’ordinateur) sert au suivi et à l’encodage des scores. |
-| 3. Encoder ou corriger un score | « Encoder les scores » ouvre le créneau de l’heure choisie ; ◀ et ▶ passent au créneau précédent ou suivant. Chaque équipe du créneau (hors poste d’attente) a une case pour son score : taper le score puis cliquer sur OK ou appuyer sur Entrée. Un score déjà encodé est affiché dans sa case et peut être corrigé de la même façon. |
+| 1. Préparer le jeu | Saisir le nom, l’heure de début et l’heure de fin (vide = 17h30), puis cliquer sur « Créer le jeu ». Ajouter les équipes et les postes un par un, ou cliquer sur « Charger l’exemple ». Cliquer ensuite sur « Calculer la rotation ». Une équipe ou un poste ajouté après le calcul efface la rotation, qu’il faut recalculer ; dès qu’un score est encodé, plus aucun ajout n’est possible. Recalculer la rotation alors que des scores sont encodés les efface : une confirmation est demandée. |
+| 2. Voir | Boutons « Planning équipes », « Planning postes », « Enregistrer le planning », « Classement » et « Suivi ». « Enregistrer le planning » demande où enregistrer le fichier texte (par défaut `planning.txt`), avec le même contenu que le choix 5 de l’interface en terminal. Le champ « Heure » (vide = l’heure de l’ordinateur) sert au suivi et à l’encodage des scores. |
+| 3. Encoder ou corriger un score | « Encoder les scores » ouvre le créneau de l’heure choisie (le premier avant le jeu, le dernier après la fin) ; ◀ et ▶ passent au créneau précédent ou suivant. Chaque équipe du créneau (hors poste d’attente) a une case pour son score : taper le score puis cliquer sur OK ou appuyer sur Entrée. Un score déjà encodé est affiché dans sa case et peut être corrigé de la même façon. |
 
-Sous les zones, un message confirme l’action en vert, ou explique l’erreur en rouge (« Oups, … »). Les heures et les scores suivent les mêmes règles que dans l’interface en terminal. L’enregistrement de `planning.txt` n’existe pas encore dans l’interface graphique (voir les [limites connues](#suite)).
+Sous les zones, un message confirme l’action en vert, ou explique l’erreur en rouge (« Oups, … »). Les heures et les scores suivent les mêmes règles que dans l’interface en terminal. La zone des scores est vidée à chaque nouveau jeu et à chaque nouvelle rotation ([PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6)).
 
 ---
 
@@ -184,15 +184,15 @@ Sous les zones, un message confirme l’action en vert, ou explique l’erreur e
 |---|---|
 | `domaine.py` | Logique métier : classes du domaine, calcul de la rotation, suivi, scores et classement. Ne fait ni `print` ni `input` : en cas de problème, il lève une `ErreurJeu` dont le message est destiné à Fennec. |
 | `tui.py` | Interface textuelle : menu, saisies et affichages. Elle intercepte les `ErreurJeu` et affiche leur message. |
-| `gui.py` | Interface graphique (Tkinter), première version. Elle appelle `domaine.py` et réutilise les fonctions d’affichage de `tui.py` (`lignes_par_equipe`, `lignes_par_poste`, `lignes_classement`, `lignes_suivi`) ainsi que le jeu d’exemple. Elle intercepte aussi les `ErreurJeu` et affiche leur message. |
-| `test_suivi.py`, `test_preparation.py`, `test_classement.py` | Tests unitaires (voir la page [Validation](Validation)). |
+| `gui.py` | Interface graphique (Tkinter), première version. Elle appelle `domaine.py` et réutilise les fonctions d’affichage de `tui.py` (`lignes_par_equipe`, `lignes_par_poste`, `lignes_classement`, `lignes_suivi`) ainsi que le jeu d’exemple et l’écriture du planning (`ecrire_planning`). Elle intercepte aussi les `ErreurJeu` et affiche leur message. |
+| `test_suivi.py`, `test_preparation.py`, `test_classement.py`, `test_planning.py` | Tests unitaires (voir la page [Validation](Validation)). |
 
 Cette séparation suit la contrainte C-07 : l’interface graphique s’appuie sur `domaine.py` sans le modifier. Le diagramme des classes se trouve dans la [Modélisation, section 3.1](Mod%C3%A9lisation#31-classes-du-code-actuel).
 
 | Méthode | Rôle | Exigences |
 |---|---|---|
 | `GrandJeu(nom, debut, fin)` | Crée le jeu ; refuse une heure de fin qui n’est pas après l’heure de début. | EF-01.3, EF-01.4, RM-07 |
-| `ajouter_equipe(nom)`, `ajouter_poste(nom)` | Ajoutent une équipe ou un poste, après contrôle du nom par `verifier_nom`. | EF-01.1, EF-01.2, EF-01.5, EF-01.6 |
+| `ajouter_equipe(nom)`, `ajouter_poste(nom)` | Ajoutent une équipe ou un poste, après contrôle du nom par `verifier_nom`. Une rotation déjà calculée est effacée (elle ne correspondrait plus) ; l’ajout est refusé dès qu’un score est encodé ([PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6)). | EF-01.1, EF-01.2, EF-01.5, EF-01.6 |
 | `verifier_nom(nom, deja_la)` | Retire les espaces autour du nom, refuse un nom vide ou déjà présent (sans tenir compte des majuscules) et renvoie le nom nettoyé. | EF-01.1, EF-01.2 |
 | `calculer_rotation()` | Contrôle la configuration, ajoute le poste d’attente si nécessaire, découpe le jeu en créneaux et crée les passages (voir la [section 5](#rotation)). | EF-02.1, EF-02.2, EF-02.5 à EF-02.8 |
 | `passages_de(equipe)`, `equipe_au_poste(poste, creneau)` | Planning par équipe et par poste. | EF-02.3 |
@@ -337,17 +337,13 @@ Le diagramme de classes de la [Modélisation](Mod%C3%A9lisation#3-diagramme-de-c
 - La rotation s’arrête après un tour complet, même s’il reste du temps avant l’heure de fin (voir la [section 5](#rotation)).
 - Le suivi ne se rafraîchit pas tout seul (EF-03.4).
 - Rien n’est sauvegardé : fermer le programme fait perdre le jeu et ses scores (ENF-04).
-- `planning.txt` est écrasé à chaque enregistrement et créé dans le dossier depuis lequel le programme est lancé.
+- Dans l’interface en terminal, `planning.txt` est écrasé à chaque enregistrement et créé dans le dossier depuis lequel le programme est lancé (l’interface graphique demande où l’enregistrer).
 - Si la rotation est impossible après la saisie d’un jeu (choix 1), il faut ressaisir tout le jeu.
 - Les tests unitaires couvrent 78 % de `domaine.py` ; les scores (F-04) et les cas d’erreur de la rotation ne sont pas encore testés (voir la page [Validation](Validation)).
-- Interface graphique, première version :
-  - un nouveau clic sur « Calculer la rotation » recalcule la rotation et efface tous les scores déjà encodés, sans demander de confirmation ;
-  - une équipe ou un poste peut encore être ajouté après le calcul de la rotation : le jeu devient incohérent et « Encoder les scores » échoue ;
-  - la zone des scores n’est pas vidée quand on crée un autre jeu ;
-  - l’enregistrement de `planning.txt` n’existe pas encore.
+- Une fois un score encodé, on ne peut plus ajouter d’équipe ni de poste : changer le jeu en cours relève de F-06 (imprévus), pas encore codé.
 
 **Suite.** D’après les modalités du cours et le cahier des charges (sections 3.1 et 6.2) :
 - tests unitaires d’Emilien et de Jason (semaine 11) ;
-- corrections de l’interface graphique et enregistrement du planning, pour qu’elle soit fonctionnelle à la deuxième démonstration (semaine 12) ;
+- relecture et fusion de la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6) (corrections de l’interface graphique et enregistrement du planning), pour la deuxième démonstration (semaine 12) ;
 - comptes-rendus des démonstrations à compléter (page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos)) ;
 - puis F-06, les postes duels et la sauvegarde.

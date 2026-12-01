@@ -3,7 +3,7 @@
 
 - **Auteurs :** HENSKENS Emilien, NANWOUNG KEUZOH Jason, TALA TAWEMBE William, VANROY Théo
 - **Base :** [cahier des charges](Jeu-Scout). Chaque élément de cette page renvoie aux identifiants du cahier des charges (F-xx, EF-xx.y, RM-xx, D-xx, QO-xx).
-- **Code :** la partie réalisée du modèle (F-01 à F-05) correspond exactement au fichier `domaine.py` du [dépôt](https://github.com/emilien-hsk/projet_dev2_2026) dans sa version de l’itération 2, entièrement sur `main` depuis le 01/12/2026. L’interface graphique (`gui.py`, première version du 01/12/2026) n’est pas encore modélisée. Voir aussi les pages [Application](Application) et [Spécifications](Sp%C3%A9cifications).
+- **Code :** la partie réalisée du modèle (F-01 à F-05) correspond exactement au fichier `domaine.py` du [dépôt](https://github.com/emilien-hsk/projet_dev2_2026) dans sa version de l’itération 2, entièrement sur `main` depuis le 01/12/2026. L’interface graphique (`gui.py`, première version du 01/12/2026) n’est pas encore modélisée. Avec la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), `ajouter_equipe` et `ajouter_poste` effacent une rotation déjà calculée et sont refusées après un score ; le diagramme de classes n’en est pas changé (seule une méthode privée est ajoutée). Voir aussi les pages [Application](Application) et [Spécifications](Sp%C3%A9cifications).
 - **Outil :** diagrammes au format Mermaid, rendus directement par GitHub.
 - **Périmètre :** cette page modélise le domaine. Partout, les éléments déjà réalisés sont distingués de ceux prévus aux itérations suivantes. L’interface (`tui.py`, puis l’interface graphique) et la persistance ne sont pas modélisées.
 
