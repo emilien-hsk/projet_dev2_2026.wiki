@@ -4,7 +4,7 @@
 
 - **Consigne :** tests unitaires, 3 méthodes non triviales par étudiant (TP de la semaine 11), et bilan de la validation, notamment la couverture de code (modalités du projet).
 - **Base :** chaque test reprend une ligne d’un tableau de la page [Spécifications](Sp%C3%A9cifications). Le numéro du cas est indiqué en commentaire dans le test.
-- **État décrit :** dépôt au 01/12/2026, commit [`63cf89d`](https://github.com/emilien-hsk/projet_dev2_2026/commit/63cf89da0140ce7b0692c0c1ebed863b6fad090e), plus les 8 tests ajoutés avec les corrections de l’interface graphique ([PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), en attente de relecture).
+- **État décrit :** dépôt au 01/12/2026, commit [`14be22c`](https://github.com/emilien-hsk/projet_dev2_2026/commit/14be22cf3ea7a93e6f31e476c0eaaaca47353d86) (fusion de la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), corrections de l’interface graphique).
 
 ---
 
@@ -27,7 +27,7 @@ Depuis le dossier du dépôt, sans rien installer (module standard `unittest`) :
 python -m unittest -v
 ```
 
-La commande trouve tous les fichiers `test_*.py`. Au 01/12/2026 : **36 tests sur `main`, 44 avec la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), tous réussis**.
+La commande trouve tous les fichiers `test_*.py`. Au 01/12/2026 : **44 tests, tous réussis**.
 
 Pour un seul fichier : `python -m unittest test_classement`.
 
@@ -78,7 +78,7 @@ L’interface graphique elle-même a été vérifiée à part, en appelant ses f
 
 ## 3. Couverture de code
 
-**Mesure du 01/12/2026**, avec [coverage.py](https://coverage.readthedocs.io/) 7.18.0 et Python 3.12, sur les 36 tests de `main` (pas encore re-mesurée avec les tests de la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6)) :
+**Mesure du 01/12/2026**, avec [coverage.py](https://coverage.readthedocs.io/) 7.18.0 et Python 3.12, sur les 36 tests du commit [`63cf89d`](https://github.com/emilien-hsk/projet_dev2_2026/commit/63cf89da0140ce7b0692c0c1ebed863b6fad090e), avant la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6) (pas encore re-mesurée avec ses 8 tests) :
 
 ```
 coverage run --source=. --omit="test_*" -m unittest

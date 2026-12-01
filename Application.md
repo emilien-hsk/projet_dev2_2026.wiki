@@ -6,7 +6,7 @@
 - **Base :** [cahier des charges](Jeu-Scout) et [modélisation](Mod%C3%A9lisation). Les identifiants cités (F-xx, EF-xx.y, RM-xx, ENF-xx, QO-xx) renvoient au cahier des charges. Les spécifications des méthodes sont sur la page [Spécifications](Sp%C3%A9cifications).
 - **Code :** dépôt [emilien-hsk/projet_dev2_2026](https://github.com/emilien-hsk/projet_dev2_2026), fichiers `domaine.py`, `tui.py` et `gui.py`, et tests `test_*.py`.
 - **Version décrite :** itération 2, qui couvre [F-01](Jeu-Scout#f-01) à [F-05](Jeu-Scout#f-05), sans les postes duels, et première version de l’interface graphique (itération 3, en cours).
-- **État du dépôt au 01/12/2026 :** F-01 à F-05 et les 12 spécifications PRE/POST sont sur `main`, avec les tests unitaires de William et de Théo (page [Validation](Validation)) et une première version de l’interface graphique (`gui.py`). Les corrections de l’interface graphique et l’enregistrement du planning sont proposés dans la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), en attente de relecture.
+- **État du dépôt au 01/12/2026 :** F-01 à F-05 et les 12 spécifications PRE/POST sont sur `main`, avec les tests unitaires de William et de Théo (page [Validation](Validation)) et une première version de l’interface graphique (`gui.py`). Les corrections de l’interface graphique et l’enregistrement du planning sont sur `main` depuis la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6), fusionnée le 01/12/2026.
 
 ### Déclaration d’usage de l’IA
 
@@ -344,6 +344,6 @@ Le diagramme de classes de la [Modélisation](Mod%C3%A9lisation#3-diagramme-de-c
 
 **Suite.** D’après les modalités du cours et le cahier des charges (sections 3.1 et 6.2) :
 - tests unitaires d’Emilien et de Jason (semaine 11) ;
-- relecture et fusion de la [PR #6](https://github.com/emilien-hsk/projet_dev2_2026/pull/6) (corrections de l’interface graphique et enregistrement du planning), pour la deuxième démonstration (semaine 12) ;
+- préparation de la deuxième démonstration (semaine 12), avec l’interface en terminal et l’interface graphique ;
 - comptes-rendus des démonstrations à compléter (page [Comptes-rendus des démos](Comptes-rendus-des-d%C3%A9mos)) ;
 - puis F-06, les postes duels et la sauvegarde.
