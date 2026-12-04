@@ -41,7 +41,7 @@ Pour un seul fichier : `python -m unittest test_classement`.
 |---|---|---|---|---|
 | William Tala Tawembe | `Passage.etat`, `GrandJeu.passage_actuel`, `GrandJeu.passage_suivant` | `test_suivi.py` | 10 | Fait (01/12/2026) |
 | Théo Vanroy | `GrandJeu.verifier_nom`, `tui.demander_heure`, `Classement.lignes` | `test_preparation.py`, `test_classement.py` | 26 | Fait (01/12/2026) |
-| Emilien Henskens | GrandJeu.calculer_rotation, GrandJeu.equipe_au_poste, tui.lignes_par_poste | test_rotation.py | 21 | Fait (04/12/2026) |
+| Emilien Henskens | `GrandJeu.calculer_rotation`, `GrandJeu.equipe_au_poste`, `tui.lignes_par_poste` | `test_rotation.py` | 21 | Fait (04/12/2026) |
 | Jason Nanwoung Keuzoh | `Passage.encoder_score`, `Passage.corriger_score`, `GrandJeu.passages_a_noter` | — | — | À faire |
 
 **Détail des tests de Théo.**
